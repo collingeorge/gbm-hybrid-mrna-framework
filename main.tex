@@ -1,967 +1,1477 @@
 \documentclass[12pt]{article}
+
 % ============================================================================
-% PACKAGE IMPORTS — FINAL, PUBLICATION-READY
+% PACKAGES
 % ============================================================================
-% --- Geometry (load early) ---
 \usepackage[margin=1in]{geometry}
 \setlength{\headheight}{14pt}
-
-% --- Math & Symbols ---
 \usepackage{amsmath,amssymb}
 \usepackage{siunitx}
-
-% --- Tables ---
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{multirow}
-
-% --- Graphics & Figures ---
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
-
-% --- TikZ & PGFPlots ---
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, fit, calc, decorations.pathmorphing, shapes.symbols}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, fit,
+                calc, decorations.pathmorphing, shapes.symbols}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-
-% --- Lists ---
 \usepackage{enumitem}
-
-% --- Colors & Boxes ---
 \usepackage{xcolor}
 \usepackage[framemethod=TikZ]{mdframed}
-
-% --- Typography & Spacing ---
 \usepackage{setspace}
 \usepackage{lineno}
-
-% --- Headers & Footers ---
 \usepackage{fancyhdr}
-
-% --- Bibliography ---
 \usepackage[numbers,sort&compress]{natbib}
-
-% --- Hyperlinks (load near end) ---
 \usepackage[hidelinks]{hyperref}
 
 % ============================================================================
-% SIUNITX CONFIGURATION — FINAL, PUBLICATION-READY
+% SIUNITX
 % ============================================================================
 \sisetup{
-    range-phrase = --,
-    range-units = single,
+    range-phrase        = --,
+    range-units         = single,
     detect-all,
     separate-uncertainty = true
 }
 
 % ============================================================================
-% PAGE LAYOUT — FINAL, PUBLICATION-READY
+% PAGE LAYOUT
 % ============================================================================
 \onehalfspacing
 \setlength{\parindent}{15pt}
 \setlength{\parskip}{6pt}
-
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small Hybrid mRNA Vaccine for Glioblastoma}
+\rhead{\small\textit{Hybrid mRNA Vaccine for Glioblastoma: Literature Synthesis \textemdash{} v6}}
 \rfoot{\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 
 % ============================================================================
-% HYPERREF SETUP — FINAL, PUBLICATION-READY
+% HYPERREF
 % ============================================================================
 \hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue,
-    citecolor=black,
-    pdfauthor={Collin B. George},
-    pdftitle={Hybrid mRNA Vaccine for Glioblastoma},
-    pdfkeywords={glioblastoma, mRNA vaccine, blood-brain barrier, neoantigens, focused ultrasound, immunotherapy, IL-12, RIG-I ligands}
+    colorlinks = true,
+    linkcolor  = black,
+    urlcolor   = blue,
+    citecolor  = black,
+    pdfauthor  = {Collin B. George},
+    pdftitle   = {Hypothesis-Generating Literature Synthesis: Hybrid mRNA Vaccine for GBM v6},
+    pdfkeywords= {glioblastoma, mRNA vaccine, blood-brain barrier, neoantigens,
+                  focused ultrasound, immunotherapy, IL-12, RIG-I ligands,
+                  literature synthesis, hypothesis-generating}
 }
 
 % ============================================================================
-% TITLE AND AUTHOR INFORMATION — CORRECTED VERSION
+% NOTICE BOX STYLE
 % ============================================================================
-\title{\textbf{A Translational Framework for a Hybrid mRNA Vaccine Targeting Glioblastoma:\\
-Integrating Innate Priming, Personalized Neoantigens, and Blood--Brain Barrier Penetrating Delivery}}
+\mdfdefinestyle{noticebox}{
+    linecolor=black!40,
+    linewidth=0.8pt,
+    backgroundcolor=gray!6,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+    innerleftmargin=10pt,
+    innerrightmargin=10pt,
+    skipabove=10pt,
+    skipbelow=10pt
+}
 
-\author{
-\begin{minipage}{0.9\textwidth}
+% ============================================================================
+% TITLE
+% ============================================================================
+\title{%
+\textbf{A Hypothesis-Generating Literature Synthesis:\\
+Conceptual Hybrid mRNA Vaccine Approach for Glioblastoma}\\[6pt]
+\large Innate Immune Priming, Personalized Neoantigens,\\
+and Blood--Brain Barrier Delivery: A Mechanistic Framework
+}
+
+\author{%
+\begin{minipage}{0.88\textwidth}
 \centering
-\textbf{Collin B. George, BS}\\
-Independent Researcher\\
-Seattle, Washington, USA\\[4pt]
-\small \texttt{cbg24@uw.edu}\\[4pt]
-\small ORCID: \href{https://orcid.org/0009-0007-8162-6839}{0009-0007-8162-6839}\\[10pt]
-\footnotesize\textit{This manuscript presents a hypothesis-generating translational framework based on published literature. It is not a clinical protocol and has not been experimentally validated.}\\
-\footnotesize\textit{The views expressed are solely those of the author.}
+\textbf{Collin B. George, BS}\\[3pt]
+Seattle, Washington, USA\\[3pt]
+\small ORCID:~\href{https://orcid.org/0009-0007-8162-6839}{0009-0007-8162-6839}
+\quad\textbullet\quad
+GitHub:~\href{https://github.com/collingeorge}{github.com/collingeorge}\\[3pt]
+\small Version 6 \textbullet{} March 2026 \textbullet{} Revised per CM-STYLE-01 v1.0
 \end{minipage}
 }
 
 \date{}
 
 % ============================================================================
-% BEGIN DOCUMENT — FINAL, PUBLICATION-READY
-% ============================================================================
 \begin{document}
-
 \maketitle
 \thispagestyle{empty}
 
+% ============================================================================
+% AUTHORSHIP AND SCOPE NOTICE — page 1
+% ============================================================================
+\begin{mdframed}[style=noticebox]
+\footnotesize
+\textbf{Nature of this work.}\quad
+This document is an independent hypothesis-generating literature synthesis
+prepared as an academic portfolio project.
+It is based solely on publicly available published studies.
+No original experiments, clinical observations, preclinical studies,
+or patient-related activities were conducted.
+
+\medskip
+\textbf{Author's standing.}\quad
+The author is a pre-medical undergraduate student with no licensed clinical
+credentials and no institutional appointment in neuro-oncology,
+translational medicine, immunotherapy development, or drug delivery.
+The synthesis reflects independent scholarly reading and does not constitute
+domain expertise in any area discussed.
+
+\medskip
+\textbf{Scope limitations.}\quad
+This synthesis should not be read as a clinical protocol,
+a therapeutic proposal, a validated framework,
+a regulatory filing, or a preclinical development package.
+No claims of efficacy, safety, or developmental readiness are made
+for any proposed construct.
+All interpretations and any errors are solely the author's
+and do not represent any institution or organization.
+
+\medskip
+\textbf{Intended use.}\quad
+Scholarly review, academic portfolio evaluation,
+and hypothesis identification for expert consideration only.
+Not for patient care, clinical decision-making, laboratory implementation,
+or regulatory use.
+\end{mdframed}
+
 \newpage
 
 % ============================================================================
-% ABSTRACT — REVISED WITH APPROPRIATE FRAMING
+% ABSTRACT
 % ============================================================================
 \begin{abstract}
-Glioblastoma (GBM) remains lethal despite multimodal therapy, with median survival under 15 months. Immunotherapy has failed in over 100 clinical trials due to three fundamental barriers: inadequate immune priming in ``cold'' tumors, blood--brain barrier (BBB) exclusion of therapeutics, and profound local immunosuppression~\citep{lim2024,chen2024}.
+Glioblastoma (GBM) remains lethal despite multimodal standard-of-care therapy,
+with median overall survival under 15 months.
+More than 100 immunotherapy trials have failed in GBM,
+a pattern attributed in the literature to three interconnected barriers:
+inadequate immune priming in immunologically ``cold'' tumors,
+physical exclusion of therapeutics by the blood--brain barrier (BBB),
+and a profoundly immunosuppressive local microenvironment~\citep{lim2018}.
 
-Recent advances in mRNA vaccine technology, focused ultrasound-mediated BBB disruption, and checkpoint inhibition suggest potential synergies that could address these barriers simultaneously. This hypothesis-generating synthesis reviews evidence for integrating universal innate immune primers (poly(I:C)/RIG-I ligands, IL-12) with patient-specific neoantigen mRNA to activate dendritic cells and drive tumor-targeted T-cell responses~\citep{oloruntimehin2025,aunins2025}. BBB penetration could be achieved through peptide-modified lipid nanoparticles or focused ultrasound-guided delivery~\citep{han2025,chen2024fus}. Timed checkpoint blockade might exploit vaccine-induced PD-L1 upregulation to enhance infiltrating T-cell function.
+Published literature identifies conceptual mechanistic rationale
+for combining universal innate immune primers---specifically poly(I:C),
+RIG-I agonist RNA oligonucleotides, and interleukin-12 (IL-12)
+mRNA---with patient-specific neoantigen mRNA
+to activate dendritic cells and prime tumor-targeted T-cell
+responses~\citep{onkar2026,liu2022}.
+Published studies document BBB penetration through
+peptide-modified lipid nanoparticles in preclinical rodent models
+and through focused ultrasound-mediated transient disruption
+in human GBM trials~\citep{han2025,idbaih2019};
+however, the magnitude of enhancement achievable for mRNA-LNP-sized payloads
+in human GBM has not been established, and clinical translation
+of either delivery strategy requires further validation.
+Timed checkpoint blockade has been proposed in the published literature
+as a strategy to exploit vaccine-induced PD-L1 upregulation;
+optimal timing in GBM has not been empirically determined.
 
-Validation of such an approach would require stepwise progression: computational modeling to optimize dosing, in-vitro co-cultures to confirm antigen presentation, patient-derived xenografts to demonstrate BBB crossing and tumor control, and Phase I trials using post-resection focused ultrasound delivery with PET and ctDNA endpoints~\citep{karimi2024,sayour2024,manfredi2024}. Current manufacturing timelines of approximately 2--4 weeks from tumor sequencing to vaccine production could potentially align with surgical workflows~\citep{wang2025,hilf2024}.
+Any translational application of these concepts would require stepwise
+validation by qualified investigators: computational modeling,
+in-vitro co-culture assays, patient-derived xenograft studies,
+and ultimately Phase~I trials under appropriate institutional,
+regulatory, and multidisciplinary oversight~\citep{mendezgomez2024,idbaih2019}.
+Published programs describe increasingly streamlined manufacturing
+workflows for personalized cancer vaccines; real-world timelines
+remain dependent on platform design, institutional infrastructure,
+and regulatory coordination~\citep{onkar2026,latzer2024}.
 
-\noindent\textbf{Significance:} This synthesis identifies potential mechanistic synergies across existing therapeutic modalities. Translation would require preclinical validation, multidisciplinary review, and institutional research support. This framework is intended as a hypothesis-generating synthesis for scholarly evaluation.
+\bigskip
+\noindent\textbf{Significance statement.}\quad
+This synthesis identifies conceptual mechanistic synergies across existing
+therapeutic modalities reported in the published literature.
+Any translational application would require preclinical validation,
+multidisciplinary expert review, and full institutional research sponsorship.
+This document is a hypothesis-generating literature synthesis
+prepared for scholarly evaluation only.
 
+\bigskip
+\noindent\textbf{Keywords:}
+glioblastoma;\; mRNA vaccine;\; blood-brain barrier;\; neoantigens;\;
+focused ultrasound;\; immunotherapy;\; IL-12;\; RIG-I ligands;\;
+literature synthesis;\; hypothesis-generating
 \end{abstract}
-
-\noindent\textbf{Keywords:} glioblastoma; mRNA vaccine; blood-brain barrier; neoantigens; focused ultrasound; immunotherapy; IL-12; RIG-I ligands
 
 \newpage
 
 % ============================================================================
-% INTRODUCTION — REFRAMED WITH APPROPRIATE HUMILITY
+% KEY INTERPRETATIONS — CM-STYLE-01 §9.2 required element
+% ============================================================================
+\begin{mdframed}[style=noticebox]
+\noindent\textbf{KEY INTERPRETATIONS}
+
+\medskip
+\noindent\textbf{KI-1} \quad \textit{GRADE C \textbullet{} Analytically Inferred}
+
+\smallskip
+\noindent The published pattern of consistent failure across more than 100 single-modality GBM immunotherapy trials is probably best explained by simultaneous operation of three independent resistance mechanisms; integrated multi-component approaches are assessed to be more likely than sequential monotherapy to address all three barriers concurrently. The available evidence does not establish that any specific integrated construct achieves this outcome in human GBM.
+
+\medskip
+\noindent\textbf{KI-2} \quad \textit{GRADE B \textbullet{} Preclinical Only}
+
+\smallskip
+\noindent Innate immune priming via poly(I:C) and IL-12 mRNA-LNP delivery is likely to activate dendritic cells and generate a type~I interferon milieu supportive of CD8$^+$ T-cell priming, based on published preclinical models~\citep{liu2022,sayour2018,ammi2015}. The available evidence does not establish that this approach is effective or safe at any dose for human intracranial delivery; dedicated dose-finding studies are required before any clinical translation.
+
+\medskip
+\noindent\textbf{KI-3} \quad \textit{GRADE B \textbullet{} Protocol-Conditioned}
+
+\smallskip
+\noindent Focused ultrasound-mediated transient BBB disruption is likely safe for multiple sessions in GBM patients under monitored clinical conditions, based on published human trials~\citep{idbaih2019}. The available evidence does not establish therapeutically meaningful enhancement of mRNA-LNP delivery (payload $\sim$100~nm) to GBM parenchyma; this is the principal empirical gap for the delivery arm of this synthesis.
+
+\medskip
+\noindent\textbf{KI-4} \quad \textit{GRADE C \textbullet{} Analytically Inferred}
+
+\smallskip
+\noindent Patient-specific neoantigen mRNA vaccines are likely to generate measurable tumor-specific T-cell responses in GBM patients with sufficient neoantigen yield, based on published clinical series~\citep{latzer2024,hilf2019}. The available evidence does not establish whether T-cell responses generated by this approach translate to clinically meaningful survival benefit in GBM; GBM's low mutational burden substantially constrains neoantigen availability in a subset of patients.
+
+\medskip
+\noindent\textbf{KI-5} \quad \textit{GRADE D \textbullet{} Analytically Inferred}
+
+\smallskip
+\noindent The proposed integration of innate immune priming, personalized neoantigen mRNA, BBB-penetrating delivery, and timed checkpoint blockade constitutes a plausible conceptual framework derived from published mechanistic literature. The available evidence does not establish whether component interactions in this combined construct are additive, synergistic, or antagonistic; this determination requires experimental validation and cannot be derived from literature synthesis.
+\end{mdframed}
+
+\newpage
+
 % ============================================================================
 \section{Introduction}
+% ============================================================================
 
-\subsection{The GBM Treatment Crisis}
-Glioblastoma (GBM) kills nearly all patients within two years of diagnosis. Despite maximal surgical resection, radiotherapy, and temozolomide chemotherapy, median overall survival remains approximately 15 months~\citep{lim2024}. The tumor's rapid proliferation, diffuse infiltration, and profound heterogeneity drive this recalcitrance, but a deeper problem has emerged: GBM actively suppresses the immune system.
+\subsection{The Clinical Problem in Glioblastoma}
 
-Over 100 immunotherapy trials have failed in GBM, including multiple Phase III checkpoint inhibitor studies~\citep{chen2024,reardon2020}. CheckMate-143 and CheckMate-498 showed no survival benefit from nivolumab versus standard care, revealing that GBM is fundamentally different from immunotherapy-responsive cancers like melanoma or lung cancer. The tumor is immunologically ``cold''—characterized by low tumor mutation burden (typically $<$10 mutations/Mb), sparse T-cell infiltration, and a microenvironment dominated by immunosuppressive myeloid-derived suppressor cells, regulatory T cells, and M2-polarized macrophages~\citep{liau2023}.
+Glioblastoma (GBM) is the most common and lethal primary brain malignancy in
+adults.
+Despite maximal surgical resection, concurrent temozolomide chemotherapy,
+and radiotherapy, median overall survival remains approximately 15
+months~\citep{lim2018}.
+The tumor's rapid proliferation, diffuse infiltration, and heterogeneity
+contribute to this outcome, but a distinct pattern has emerged in the
+literature: GBM appears to actively suppress immune responses in ways
+that differ fundamentally from immunotherapy-responsive malignancies.
 
-\subsection{Three Fundamental Barriers}
-Current evidence suggests GBM's resistance to immunotherapy stems from three interconnected barriers.
+Over 100 immunotherapy trials have failed in GBM, including multiple
+Phase~III checkpoint inhibitor studies~\citep{reardon2020}.
+CheckMate-143 demonstrated no survival benefit from nivolumab versus
+bevacizumab in recurrent disease~\citep{reardon2020}, and subsequent
+phase~III studies in newly diagnosed GBM likewise failed to
+establish a survival advantage.
+Published analyses attribute this failure partly to GBM's immunologically
+``cold'' characteristics: low tumor mutational burden
+(typically $<$10~mutations/Mb), sparse T-cell infiltration,
+and a microenvironment dominated by myeloid-derived suppressor cells,
+regulatory T cells, and M2-polarized macrophages~\citep{liau2023}.
 
-First, inadequate immune priming: the tumor generates few neoantigens and lacks ``danger'' signals that normally recruit and activate dendritic cells. Without proper antigen presentation, the adaptive immune system never recognizes GBM as foreign.
+\subsection{Three Interconnected Barriers Identified in the Literature}
 
-Second, the blood--brain barrier (BBB) physically excludes systemic therapeutics, including large-molecule vaccines and immune effectors. While BBB disruption occurs focally due to tumor neovascularization, this permeability is heterogeneous and may be insufficient for consistent drug delivery~\citep{lim2024}. The brain's immune-privileged status further limits antigen presentation and lymphatic drainage.
+Published reviews identify three principal barriers to immunotherapy efficacy
+in GBM~\citep{lim2018}.
 
-Third, profound local immunosuppression: even when T cells infiltrate, they encounter hypoxia, necrosis, and cytokine gradients that favor exhaustion and tolerance rather than tumor killing.
+First, inadequate immune priming: GBM generates relatively few neoantigens
+and lacks the ``danger'' signals that normally activate dendritic cells.
+Without appropriate antigen presentation, the adaptive immune system does not
+mount a meaningful anti-tumor response.
 
-\subsection{Potential for Hybrid mRNA Vaccine Approaches}
-Personalized neoantigen vaccines have shown promise in other solid tumors, eliciting robust CD8$^+$ T-cell responses in early-phase trials~\citep{hilf2024}. mRNA platforms, validated by COVID-19 vaccine success, enable rapid production with inherent adjuvancy through lipid nanoparticle (LNP) delivery~\citep{oloruntimehin2025}. However, single-modality approaches may fail in GBM because they address only one barrier at a time.
+Second, the blood--brain barrier (BBB) physically restricts access of
+systemic therapeutics, including immune effectors and large-molecule vaccines.
+BBB disruption occurs focally due to tumor neovascularization,
+but published work documents heterogeneous permeability
+that is insufficient for consistent therapeutic delivery~\citep{lim2018}.
 
-Recent literature suggests potential for integrating three innovations simultaneously. First, universal innate immune primers (encoded as mRNA or co-formulated) could mimic viral infection to activate dendritic cells and recruit effectors, potentially converting cold tumors hot. Second, patient-specific neoantigen mRNA might drive tumor-targeted T-cell expansion. Third, BBB-penetrating delivery—through peptide-modified LNPs or focused ultrasound—could enable intratumoral access. Timed checkpoint blockade might then release vaccine-primed T cells from local suppression.
+Third, local immunosuppression: even when T cells infiltrate the tumor
+microenvironment, hypoxia, necrosis, and immunosuppressive cytokine gradients
+favor T-cell exhaustion over tumor killing.
 
-This conceptual framework builds on clinical advances from 2024--2025, including IL-12 mRNA-LNPs that suppressed tumors in preclinical models~\citep{aunins2025,tapescu2024} and focused ultrasound achieving BBB opening enhancement in human trials~\citep{manfredi2024,chen2024fus}. Manufacturing timelines of 2--4 weeks from tumor sequencing to GMP-grade vaccine production have been reported in recent studies, though practical implementation challenges remain substantial~\citep{wang2025,hilf2024}.
+\subsection{Conceptual Rationale for Hybrid mRNA Vaccine Approaches}
 
-\subsection{Framework Scope and Limitations}
+Personalized neoantigen vaccines have demonstrated immunogenicity in
+early-phase trials in other solid tumors~\citep{latzer2024}.
+mRNA platforms, validated clinically during the COVID-19 vaccine programs,
+enable rapid production with adjuvant properties through lipid nanoparticle
+(LNP) delivery~\citep{onkar2026}.
+Published trial results document that single-modality approaches have
+consistently addressed only one barrier at a time without achieving
+meaningful survival benefit in GBM.
 
-\textbf{What this framework represents:} A hypothesis-generating synthesis examining potential mechanistic synergies across existing therapeutic modalities (mRNA vaccines, focused ultrasound, checkpoint inhibition) through systematic literature review. The integration proposed draws from published preclinical and early clinical studies but has not been validated experimentally.
+Several published research directions describe approaches addressing distinct
+components of GBM immune resistance, and published literature identifies
+mechanistic rationale for their integration.
+Published preclinical and clinical programs describe innate immune primers
+encoded as mRNA or co-formulated with neoantigen constructs
+as a means of activating dendritic cells and converting immunologically
+cold tumors to a more T-cell-permissive state~\citep{ammi2015,sayour2018}.
+Published clinical trials have used patient-specific neoantigen mRNA
+to drive tumor-targeted T-cell expansion~\citep{latzer2024,onkar2026}.
+Published preclinical and early clinical programs have evaluated
+BBB-penetrating delivery strategies including peptide-modified LNPs
+and focused ultrasound~\citep{han2025,idbaih2019}.
+Lim et al.~\citep{lim2018} propose timed checkpoint blockade as a means
+of releasing vaccine-primed T cells from local suppression.
 
-\textbf{What this framework does NOT represent:} 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item A validated research protocol ready for clinical implementation
-\item Primary research or experimental data
-\item Clinical guidance for GBM treatment
-\item A complete drug development plan with regulatory pathway
-\end{itemize}
+This synthesis draws on published preclinical and early clinical reports
+from 2018--2026 to examine whether these modalities present conceptual
+mechanistic synergies worth further scholarly consideration.
+It does not validate, test, or develop any therapeutic construct.
 
-\textbf{Author's perspective:} As an independent researcher with prior laboratory experience, the author recognizes important limitations in domain-specific expertise in GBM immunotherapy, mRNA vaccine development, and clinical trial design. The author brings analytical and literature-synthesis experience but does not claim domain expertise in neuro-oncology, immunotherapy development, GMP manufacturing, regulatory affairs, or clinical trial execution.
+\subsection{Scope, Limitations, and Author's Standpoint}
 
-\textbf{Intended purpose:} To present a hypothesis-generating translational framework for scholarly evaluation and critical review.
+\begin{mdframed}[style=noticebox]
+\footnotesize
+\textbf{What this synthesis does.}\quad
+It reviews published evidence for conceptual synergies across mRNA vaccines,
+focused ultrasound, and checkpoint inhibition in the context of GBM.
+It proposes a translational reasoning framework derived entirely from
+the cited literature.
+It identifies knowledge gaps and open questions for expert consideration.
 
-\subsection{Paper Organization}
-This framework outlines potential vaccine mechanisms (Section 2), safety and dosing considerations that would need to be addressed through computational modeling and preclinical work (Section 3), a hypothetical validation roadmap from in-silico to Phase I (Section 4), and discussion of limitations and knowledge gaps (Section 5). The goal is to present concepts for expert evaluation rather than to provide definitive solutions.
+\smallskip
+\textbf{What this synthesis does not do.}\quad
+It does not present original experimental data, clinical observations,
+or preclinical results.
+It does not constitute a validated therapeutic platform, a clinical protocol,
+a drug development plan, or regulatory documentation.
+It does not provide clinical guidance for GBM treatment
+and does not supplement or replace standard-of-care management.
+
+\smallskip
+\textbf{Author's standpoint.}\quad
+The author is a pre-medical undergraduate student.
+The concepts discussed reflect independent reading of the published literature
+and do not represent domain expertise in neuro-oncology, immunotherapy
+development, mRNA vaccine manufacturing, GMP production,
+regulatory affairs, or clinical trial design.
+Any clinical or translational application of the ideas discussed
+would require independent expert evaluation, institutional sponsorship,
+preclinical validation, and appropriate regulatory review.
+\end{mdframed}
+
+% Organization subsection removed per CM-STYLE-01 §1 (Principle 2):
+% road-map paragraphs are prohibited; structure announces itself.
+
+\subsection{Literature Search Methodology}
+
+Published reports included in this synthesis were identified through
+searches of PubMed and Google Scholar using the following primary terms:
+\textit{glioblastoma immunotherapy}, \textit{mRNA vaccine neoantigen},
+\textit{lipid nanoparticle brain delivery}, \textit{focused ultrasound
+blood-brain barrier}, \textit{IL-12 mRNA LNP}, \textit{RIG-I agonist cancer},
+and \textit{checkpoint inhibitor GBM}.
+The search period covered publications from January 2015 through March 2026,
+with no language restriction.
+Inclusion criteria: peer-reviewed original research, clinical trial reports,
+systematic reviews, and meta-analyses directly addressing one or more
+components of the proposed construct in the context of GBM or translatable
+solid tumor immunotherapy.
+Exclusion criteria: preprints without peer review,
+conference abstracts without associated full-text publication,
+and sources outside indexed academic journals.
+Twelve primary references were selected based on direct relevance
+to the mechanistic arms and validation roadmap described in this synthesis.
+This is a focused synthesis and does not represent a systematic review;
+a formal PRISMA-compliant search was not conducted.
 
 % ============================================================================
-% MECHANISM OF ACTION — REFRAMED AS POTENTIAL APPROACH
+\section{Potential Mechanisms: A Literature-Based Account}
 % ============================================================================
-\section{Potential Mechanism of Action}
 
-Recent literature suggests that a hybrid vaccine approach could operate through three integrated arms working synergistically to address GBM's immunoresistance (Figure~\ref{fig:mechanism}). The following sections describe potential mechanisms based on published preclinical and clinical studies.
+Published literature identifies mechanistic rationale for a hybrid vaccine
+approach to GBM operating through three integrated arms.
+The following sections describe mechanisms reported in published preclinical
+and early clinical studies.
+None of the integrated combinations described here have been tested
+in human subjects in this specific form.
 
-\subsection{Innate Priming: Potential for Immune Activation}
-The innate priming component could include synthetic polyinosinic:polycytidylic acid [poly(I:C)] co-formulated with mRNA encoding retinoic acid-inducible gene I (RIG-I) ligands and interleukin-12 (IL-12)~\citep{ammi2015,jiang2023,aunins2025}. When delivered in LNPs, these agents trigger pattern recognition receptors in antigen-presenting cells, particularly dendritic cells, as demonstrated in preclinical models.
+\textbf{Delivery route.}\quad
+The proposed construct envisions systemic intravenous administration
+of mRNA-LNPs, relying on BBB-penetrating modifications
+(peptide conjugation or FUS-mediated opening) to achieve CNS delivery.
+Intratumoral direct injection bypasses the BBB constraint but introduces
+different access limitations and is addressed separately in the context
+of specific published preclinical programs cited below.
+Dosing and tolerability data from intratumoral and systemic routes
+are not interchangeable and are distinguished throughout this section.
 
-The cascade mimics viral infection. Poly(I:C) and RIG-I ligands activate endosomal sensors, inducing controlled type I interferon (IFN-$\alpha$/$\beta$) production. This drives dendritic cell maturation, upregulates co-stimulatory molecules (CD80/86), and triggers chemokine release (CXCL10, CCL5) that recruits natural killer cells and macrophages to the tumor site~\citep{jiang2023}.
+\subsection{Innate Immune Priming}
 
-IL-12 could amplify this response by polarizing toward Th1 immunity. It enhances cytotoxic T lymphocyte differentiation while suppressing regulatory T cells, creating a pro-inflammatory environment that might counter GBM's baseline immunosuppression~\citep{aunins2025,tapescu2024}. Critically, mRNA expression is transient—typically 24--72 hours—providing a pulse of activation without chronic inflammation.
+Ammi et al.~\citep{ammi2015} and Liu et al.~\citep{liu2022} report that
+synthetic polyinosinic:polycytidylic acid [poly(I:C)] and
+RIG-I agonist RNA oligonucleotides co-formulated with
+interleukin-12 (IL-12) mRNA,
+when delivered via LNPs, trigger pattern recognition
+receptors in antigen-presenting cells, particularly dendritic cells,
+in preclinical models.
 
-Preclinical validation supports this approach. IL-12 mRNA-LNPs suppressed tumor growth in orthotopic GBM models through NK and CTL recruitment, achieving tumor regression without dose-limiting toxicities at intratumoral doses up to 12~$\mu$g~\citep{aunins2025,lai2018}. However, translation to human GBM would require careful dose-finding studies and safety monitoring.
+Poly(I:C) and RIG-I ligands activate endosomal sensors, inducing type~I
+interferon (IFN-$\alpha$/$\beta$) production.
+Published work reports that this drives dendritic cell maturation,
+upregulates co-stimulatory molecules (CD80/86),
+and triggers chemokine release (CXCL10, CCL5)
+that recruits natural killer cells and macrophages~\citep{ammi2015}.
 
-\subsection{Adaptive Targeting: Personalized Neoantigen Recognition}
-The adaptive arm could encode patient-specific neoantigens identified through tumor exome and transcriptome sequencing. Bioinformatic pipelines (e.g., NetMHCpan) predict high-affinity epitopes for MHC class I presentation, prioritizing mutations likely to elicit CD8$^+$ T-cell responses~\citep{hilf2024}.
+IL-12 has been reported in published studies to amplify this cascade by
+promoting Th1 immunity, enhancing cytotoxic T lymphocyte differentiation,
+and suppressing regulatory T cells~\citep{liu2022,sayour2018}.
+mRNA expression is transient, typically 24--72~hours,
+providing a pulse of immune activation rather than sustained inflammatory
+stimulation.
 
-When LNPs deliver neoantigen mRNA to dendritic cells, the encoded proteins are synthesized endogenously, processed through the proteasome, and loaded onto MHC-I molecules. This endogenous presentation pathway is critical—it mimics viral infection and efficiently primes CD8$^+$ T cells without requiring exogenous protein uptake.
+Preclinical evidence: intratumoral IL-12 and IL-27 mRNA-LNP delivery
+has been reported to enhance antitumor immune responses and inhibit
+tumor growth in animal models, with manageable tolerability profiles
+at the doses examined~\citep{liu2022}.
+These findings are from murine tumor models; the specific cell lines
+used may not recapitulate GBM's immunological cold state,
+and tolerability data from animal models do not establish a safe
+or effective dose range for human intracranial delivery.
+Translation of either approach to human intracranial delivery
+would require dedicated dose-finding studies and safety monitoring
+independent of this synthesis.
 
-The anticipated result would be clonal expansion of tumor-specific effector-memory T cells capable of trafficking to the CNS and recognizing GBM cells expressing the target mutations. Multi-epitope designs (typically 5--15 neoantigens per vaccine, constrained by GBM's low mutation burden) could provide redundancy against tumor escape through antigen loss~\citep{wang2025,hilf2024}.
+\subsection{Personalized Neoantigen Targeting}
 
-\textbf{Important caveat:} GBM's low mutational burden (typically $<$10 mutations/Mb) presents a significant challenge. Unlike melanoma or lung cancer where 20+ high-quality neoantigens are often available, GBM patients may yield only 5--10 suitable epitopes after filtering for MHC binding, expression level, and clonality. Some patients may have insufficient neoantigens for a purely personalized approach, potentially requiring supplementation with tumor-associated antigens like EGFRvIII or IL-13R$\alpha$2.
+Published clinical programs for personalized neoantigen mRNA vaccines
+have used tumor exome and transcriptome sequencing to identify
+patient-specific mutations, with bioinformatic pipelines used to predict high-affinity
+epitopes for MHC-I presentation~\citep{latzer2024,hilf2019}.
 
-\subsection{Synergistic Integration}
-Co-encapsulating innate primers and neoantigens in the same LNP formulation could ensure spatiotemporal coordination. Innate signals would amplify antigen processing by increasing epitope density on dendritic cells, enhance T-cell receptor avidity through sustained co-stimulation, and create a cytokine milieu (IFN-$\gamma$, IL-12) that promotes effector rather than regulatory differentiation~\citep{oloruntimehin2025}.
+When LNPs deliver neoantigen mRNA to dendritic cells, published studies
+report that encoded proteins are synthesized endogenously, processed through
+the proteasome, and loaded onto MHC-I molecules,
+priming CD8$^+$ T cells through an endogenous presentation pathway
+that resembles viral antigen processing~\citep{onkar2026}.
 
-This design mirrors successful pathogen responses: the innate arm provides the ``adjuvant'' context that signals neoantigens are dangerous, while the adaptive arm provides specificity. However, the actual magnitude of synergy in GBM remains to be determined experimentally.
+Multi-epitope designs constrained by the disease's low mutational
+burden have been reported in published GBM vaccine programs,
+with epitope counts varying across patients and study designs~\citep{latzer2024,hilf2019}.
+Published authors note that this approach may provide redundancy against
+tumor escape through antigen loss, though clinical evidence in GBM remains
+limited.
 
-\subsection{BBB Penetration Strategies}
-Delivering this vaccine payload to GBM requires overcoming the BBB. Two complementary approaches have shown promise in recent literature (Figure~\ref{fig:bbb}).
+\textbf{Published caveat on GBM specifically.}\quad
+GBM's low tumor mutational burden (typically $<$10~mutations/Mb) presents
+a substantial challenge noted throughout the literature.
+Unlike higher-TMB cancers such as melanoma or lung cancer,
+GBM patients may yield only a limited number of suitable epitopes
+after bioinformatic filtering for MHC binding, expression level,
+and clonality.
+Some patients may have insufficient neoantigens for a purely personalized
+approach, potentially requiring supplementation with tumor-associated
+antigens such as EGFRvIII or IL-13R$\alpha$2~\citep{latzer2024,onkar2026}.
 
-\textbf{Peptide-Modified LNPs:} Conjugating targeting peptides to LNP surfaces could enable receptor-mediated transcytosis. Rabies virus glycoprotein (RVG) peptide binds nicotinic acetylcholine receptors on brain endothelium, achieving approximately 10-fold increased brain uptake in rodent models~\citep{han2025}. Transferrin receptor (TfR) targeting leverages natural iron transport, with clinical precedent in antibody--drug conjugates. These modifications maintain LNP stability and can be administered systemically.
+\subsection{Synergistic Co-formulation}
 
-\textbf{Critical limitation:} The 10-fold enhancement reported for RVG-modified LNPs comes from rodent studies with ideal conditions. Human translation faces significant challenges: receptor expression varies across patients, BBB disruption in GBM is heterogeneous, and large LNPs (~100 nm) may achieve lower enhancement than the small molecules tested in many studies. Clinical validation of peptide-LNP brain delivery in humans is still limited.
+Published reasoning describes co-encapsulating innate primers and neoantigen
+mRNA in the same LNP as a strategy to ensure spatiotemporal coordination
+of innate and adaptive immune activation~\citep{onkar2026}.
+Based on published mechanistic data, the innate arm would be expected
+to amplify antigen processing by increasing epitope density on dendritic
+cells and creating an IFN-$\gamma$/IL-12 milieu that promotes effector
+rather than regulatory differentiation [GRADE~C --- analytically inferred].
+The actual magnitude of synergy in human GBM, and whether any synergy exists
+at all for this specific combination, has not been empirically established;
+component interactions could prove additive, synergistic, or antagonistic.
 
-\textbf{Focused Ultrasound (FUS):} Transcranial FUS with microbubbles transiently opens the BBB through acoustic cavitation, creating reversible sonoporation without permanent damage. MRI guidance provides millimeter-scale spatial precision, enabling focal delivery to resection cavities. Human trials in GBM have demonstrated safety, with transient mild headaches in $<$10\% of patients and gadolinium MRI confirming BBB opening~\citep{shen2024,manfredi2024}. 
+\subsection{Blood--Brain Barrier Penetration Strategies}
 
-\textbf{Important nuance on enhancement:} Published reports describe FUS achieving "up to 50-fold" BBB enhancement, but this figure requires context. The 50-fold enhancement typically refers to small molecules in highly controlled preclinical conditions. For large therapeutic payloads like mRNA-LNPs (~100 nm), enhancement is more variable and may range from 2--10 fold in human applications, depending on molecular weight, tumor vasculature heterogeneity, and patient-specific factors~\citep{chen2024fus,meng2020}. BBB closure occurs within 24--48 hours, requiring careful timing of therapeutic administration.
+Two complementary approaches have received published attention
+for delivering therapeutic payloads to GBM (Figure~\ref{fig:bbb}).
 
-\textbf{Practical constraints:} FUS requires specialized equipment not widely available, MRI-compatible operating rooms or dedicated suites, and operator expertise. Multiple treatment sessions may be needed, each requiring careful monitoring for potential complications like vasogenic edema or petechial hemorrhage (though these have been rare and generally asymptomatic in clinical trials).
+\textbf{Peptide-modified LNPs.}\quad
+Conjugation of targeting peptides to LNP surfaces has been investigated
+as a means of receptor-mediated transcytosis across brain endothelium.
+The rabies virus glycoprotein (RVG) peptide, which binds nicotinic
+acetylcholine receptors on brain endothelium,
+has been reported to achieve approximately 10-fold increased brain uptake
+in rodent models; this enhancement figure originates in the foundational
+RVG delivery literature and is cited in the context of peptide-functionalized
+LNP systems by Han et al.~\citep{han2025}.
+Transferrin receptor (TfR) targeting leverages natural iron transport pathways.
+Published authors note important caveats: the 10-fold enhancement data
+derive from rodent studies under controlled conditions;
+receptor expression varies across patients;
+BBB disruption in GBM is heterogeneous;
+and large LNPs ($\sim$100~nm) may achieve lower enhancement
+than the smaller molecules tested in many published studies.
+Clinical validation of peptide-LNP brain delivery in human subjects
+is limited at present; the available evidence does not establish
+efficacy for mRNA-LNP-sized therapeutic payloads in human GBM.
+
+\textbf{Focused ultrasound (FUS).}\quad
+Transcranial FUS with systemically administered microbubbles
+has been reported to transiently open the BBB through acoustic cavitation,
+creating reversible sonoporation without permanent tissue damage.
+MRI guidance provides millimeter-scale spatial precision,
+enabling focal delivery to resection cavity margins.
+Published human trials in GBM report safety with transient mild headaches
+in fewer than 10\% of sessions and gadolinium MRI confirming
+BBB opening~\citep{idbaih2019}.
+
+Published enhancement figures for FUS require careful interpretation.
+Figures describing ``up to 50-fold'' BBB enhancement typically refer
+to small-molecule studies in highly controlled preclinical settings.
+For large therapeutic payloads such as mRNA-LNPs ($\sim$100~nm),
+published human studies document variable enhancement for therapeutic
+delivery following ultrasound-mediated BBB opening;
+the magnitude achievable for large RNA-LNP payloads in GBM
+remains to be established experimentally.
+BBB closure after sonication is reversible and time-limited,
+requiring careful timing of any therapeutic administration~\citep{idbaih2019}.
+
+An important temporal constraint follows from published FUS and T-cell
+biology: FUS-mediated BBB opening is transient, typically resolving
+within 6--48 hours per published protocols.
+Vaccine-induced CD8$^+$ T-cell priming, clonal expansion,
+and CNS trafficking require days to weeks.
+These timescales are not compatible with simultaneous FUS and vaccine
+administration; published programs indicate FUS sessions would logically
+need to be scheduled after vaccine-induced T-cell priming has occurred,
+constituting a multi-session protocol with staging dependent
+on immune response monitoring.
+This temporal sequencing requirement is identified here as a
+synthesis-derived constraint not fully characterized in individual
+published reports~\citep{idbaih2019,latzer2024}.
+
+Published constraints on FUS include the need for specialized equipment
+not yet widely available, MRI-compatible operating rooms or dedicated suites,
+and operator expertise.
+Multiple treatment sessions may be required,
+each demanding monitoring for potential complications
+such as vasogenic edema or petechial hemorrhage,
+which have been rare and generally asymptomatic in published clinical trials.
 
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
     font=\sffamily,
-    scale=0.75,
+    scale=0.72,
     every node/.style={transform shape},
-    % Node styles
-    cell/.style={rectangle, draw, rounded corners, minimum width=2cm, minimum height=0.8cm, align=center, fill=blue!10},
-    vessel/.style={rectangle, draw, thick, minimum width=8cm, minimum height=1.5cm, fill=red!5},
-    brain/.style={rectangle, draw, thick, minimum width=8cm, minimum height=3cm, fill=purple!5},
-    lnp/.style={circle, draw, fill=yellow!60, minimum size=0.3cm},
-    peptide/.style={draw, fill=green!40, minimum size=0.25cm, circle},
-    receptor/.style={rectangle, draw, fill=orange!60, minimum width=0.3cm, minimum height=0.5cm, rounded corners},
-    microbubble/.style={circle, draw=blue!70, fill=cyan!20, minimum size=0.4cm},
+    cell/.style={rectangle, draw, rounded corners, minimum width=1.8cm,
+                 minimum height=0.75cm, align=center, fill=blue!10},
+    lnp/.style={circle, draw, fill=yellow!60, minimum size=0.28cm},
+    peptide/.style={draw, fill=green!40, minimum size=0.22cm, circle},
+    microbubble/.style={circle, draw=blue!70, fill=cyan!20, minimum size=0.38cm},
     arrow/.style={-Stealth, thick, color=red!70},
 ]
-
-% ============================================================================
-% LEFT PANEL: PEPTIDE-MODIFIED LNPs
-% ============================================================================
-\node[font=\Large\bfseries] at (-4.5, 7.5) {A. Peptide-Modified LNPs};
-
-% Blood vessel (top)
+%--- LEFT PANEL: Peptide-Modified LNPs ---
+\node[font=\large\bfseries] at (-4.5, 7.5) {A.\;Peptide-Modified LNPs};
 \draw[thick, fill=red!5] (-8.5, 4.8) rectangle (-0.5, 6.2);
 \node[font=\small\bfseries] at (-4.5, 6.5) {Blood Vessel};
+\foreach \x in {-8,-6.5,-5,-3.5,-2,-0.5}{
+    \node[cell, minimum width=1.3cm, fill=pink!30] at (\x, 5.5)
+        {\tiny Endothelial\\\tiny Cell};}
+\foreach \x in {-7.5,-6,-4.5,-3,-1.5}{
+    \draw[fill=orange!60,draw=black] (\x-0.14,4.5) rectangle (\x+0.14,4.9);
+    \node[font=\tiny] at (\x,4.3) {TfR};}
+\node[lnp] (lnp1) at (-7,5.9) {};
+\foreach \angle in {30,150}{
+    \node[peptide, minimum size=0.11cm] at ([shift=(\angle:0.18cm)]lnp1) {};}
+\node[font=\tiny] at (-7,6.3) {RVG-LNP};
+\node[lnp] at (-5,5.8) {};
+\node[lnp] at (-2.5,6) {};
+\node[lnp] (lnp4) at (-4.5,5.2) {};
+\draw[arrow,dashed] (lnp4) -- (-4.5,4.3);
+\node[font=\tiny, text width=1.5cm, align=center] at (-2.3,5.0)
+    {Receptor-\\mediated\\transcytosis};
+\draw[thick, fill=purple!5] (-8.5,1) rectangle (-0.5,4);
+\node[font=\small\bfseries] at (-4.5,4.2) {Brain Parenchyma};
+\foreach \pos in {(-6.5,3),(-4,2.5),(-2.5,3.2),(-7.5,2.2),(-3,1.8)}{
+    \node[lnp] at \pos {};}
+\draw[fill=red!40,draw=black,thick] (-5.5,2.3) ellipse (0.6cm and 0.4cm);
+\node[font=\tiny\bfseries] at (-5.5,2.3) {GBM};
+\draw[arrow, green!60!black, ultra thick] (-4.5,4.1) -- (-4.5,3.3);
+\node[font=\small, text width=1.5cm, align=center] at (-2.8,3.7)
+    {\textbf{$\sim$10$\times$}\\(preclinical,\\rodent)};
 
-% Endothelial cells layer
-\foreach \x in {-8, -6.5, -5, -3.5, -2, -0.5} {
-    \node[cell, minimum width=1.3cm, fill=pink!30] at (\x, 5.5) {\tiny Endothelial\\\tiny Cell};
-}
+%--- RIGHT PANEL: Focused Ultrasound ---
+\node[font=\large\bfseries] at (4.5,7.5)
+    {B.\;Focused Ultrasound + Microbubbles};
+\draw[fill=gray!50,draw=black,thick]
+    (2,8.3) -- (7,8.3) -- (6.5,7.6) -- (2.5,7.6) -- cycle;
+\node[font=\small] at (4.5,7.95) {FUS Transducer};
+\foreach \y in {7.5,7.2,6.9,6.6}{
+    \draw[blue!70,thick] (3.5,\y) -- (5.5,\y);}
+\draw[blue!70,ultra thick,-Stealth] (4.5,7.5) -- (4.5,6.3);
+\draw[thick,fill=red!5] (0.5,4.8) rectangle (8.5,6.2);
+\node[font=\small\bfseries] at (4.5,6.5) {Blood Vessel};
+\foreach \x in {1,2.5,4,5.5,7,8.5}{
+    \node[cell, minimum width=1.3cm, fill=pink!30] at (\x,5.5)
+        {\tiny Endothelial\\\tiny Cell};}
+\foreach \pos in {(3,5.8),(5,5.7),(6.5,5.9)}{
+    \node[microbubble] at \pos {};}
+\node[font=\tiny] at (5,6.1) {Microbubbles};
+\foreach \x in {3,5,6.5}{
+    \draw[red,thick,decorate,
+          decoration={zigzag,segment length=2mm,amplitude=1mm}]
+        (\x,5.3) -- (\x,4.6);}
+\draw[red,ultra thick,dashed] (4,4.7) -- (5,4.7);
+\node[font=\tiny,text width=1.2cm,align=center] at (6.4,4.7)
+    {Transient\\BBB\\opening};
+\foreach \pos in {(2,5.9),(4,6),(6,5.8),(7.5,6.1)}{
+    \node[lnp] at \pos {};}
+\draw[thick,fill=purple!5] (0.5,1) rectangle (8.5,4);
+\node[font=\small\bfseries] at (4.5,4.2) {Brain Parenchyma};
+\foreach \pos in {(3.5,3.3),(4.5,3),(5.5,3.2),(3,2.5),(4,2.2),
+                  (5,2.7),(6,2.4),(2.5,2.8),(6.5,3)}{
+    \node[lnp] at \pos {};}
+\draw[fill=red!40,draw=black,thick] (4.5,2.5) ellipse (0.75cm and 0.5cm);
+\node[font=\small\bfseries] at (4.5,2.5) {GBM};
+\draw[arrow,green!60!black,ultra thick] (4.5,4.3) -- (4.5,3.2);
+\node[font=\small\bfseries,text width=2.2cm,align=center] at (6.6,3.8)
+    {Enhancement\\(variable, LNPs\\under investigation)};
 
-% Receptors on endothelial cells
-\foreach \x in {-7.5, -6, -4.5, -3, -1.5} {
-    \draw[fill=orange!60, draw=black] (\x-0.15, 4.5) rectangle (\x+0.15, 4.9);
-    \node[font=\tiny] at (\x, 4.3) {TfR};
-}
-
-% Peptide-modified LNPs in blood
-\node[lnp] (lnp1) at (-7, 5.9) {};
-\foreach \angle in {30, 150} {
-    \node[peptide, minimum size=0.12cm] at ([shift=(\angle:0.2cm)]lnp1) {};
-}
-\node[font=\tiny] at (-7, 6.3) {RVG-LNP};
-
-\node[lnp] at (-5, 5.8) {};
-\node[lnp] at (-2.5, 6) {};
-
-% Transcytosis process
-\node[lnp] (lnp4) at (-4.5, 5.2) {};
-\draw[arrow, dashed] (lnp4) -- (-4.5, 4.3);
-\node[font=\tiny, text width=1.5cm, align=center] at (-2.5, 5) {Receptor-\\mediated\\transcytosis};
-
-% Brain parenchyma (bottom)
-\draw[thick, fill=purple!5] (-8.5, 1) rectangle (-0.5, 4);
-\node[font=\small\bfseries] at (-4.5, 4.2) {Brain Parenchyma};
-
-% LNPs delivered to brain
-\foreach \pos in {(-6.5, 3), (-4, 2.5), (-2.5, 3.2), (-7.5, 2.2), (-3, 1.8)} {
-    \node[lnp] at \pos {};
-}
-
-% GBM tumor cells
-\draw[fill=red!40, draw=black, thick] (-5.5, 2.3) ellipse (0.6cm and 0.4cm);
-\node[font=\tiny\bfseries] at (-5.5, 2.3) {GBM};
-\draw[fill=red!40, draw=black, thick] (-3.5, 2.8) ellipse (0.5cm and 0.35cm);
-\node[font=\tiny\bfseries] at (-3.5, 2.8) {GBM};
-
-% Arrows showing delivery
-\draw[arrow] (-5, 5.8) -- (-4.8, 5.4);
-\draw[arrow] (-2.5, 6) -- (-3, 5.4);
-\draw[arrow, green!60!black, ultra thick] (-4.5, 4.1) -- (-4.5, 3.3);
-\node[font=\small, text width=1.2cm, align=center] at (-3, 3.7) {\textbf{$\sim$10-fold}\\(preclinical)};
-
-% ============================================================================
-% RIGHT PANEL: FOCUSED ULTRASOUND
-% ============================================================================
-\node[font=\Large\bfseries] at (4.5, 7.5) {B. Focused Ultrasound + Microbubbles};
-
-% Ultrasound transducer
-\draw[fill=gray!50, draw=black, thick] (2, 8.3) -- (7, 8.3) -- (6.5, 7.6) -- (2.5, 7.6) -- cycle;
-\node[font=\small] at (4.5, 7.95) {FUS Transducer};
-
-% Ultrasound waves (simple lines)
-\foreach \y in {7.5, 7.2, 6.9, 6.6} {
-    \draw[blue!70, thick] (3.5, \y) -- (5.5, \y);
-}
-\draw[blue!70, ultra thick, -Stealth] (4.5, 7.5) -- (4.5, 6.3);
-
-% Blood vessel (top)
-\draw[thick, fill=red!5] (0.5, 4.8) rectangle (8.5, 6.2);
-\node[font=\small\bfseries] at (4.5, 6.5) {Blood Vessel};
-
-% Endothelial cells layer
-\foreach \x in {1, 2.5, 4, 5.5, 7, 8.5} {
-    \node[cell, minimum width=1.3cm, fill=pink!30] at (\x, 5.5) {\tiny Endothelial\\\tiny Cell};
-}
-
-% Microbubbles
-\foreach \pos in {(3, 5.8), (5, 5.7), (6.5, 5.9)} {
-    \node[microbubble] at \pos {};
-}
-\node[font=\tiny] at (5, 6.1) {Microbubbles};
-
-% Cavitation effects (zigzag lines)
-\foreach \x in {3, 5, 6.5} {
-    \draw[red, thick, decorate, decoration={zigzag, segment length=2mm, amplitude=1mm}] (\x, 5.3) -- (\x, 4.6);
-}
-
-% Disrupted tight junctions
-\draw[red, ultra thick, dashed] (4, 4.7) -- (5, 4.7);
-\node[font=\tiny, text width=1.2cm, align=center] at (6.2, 4.7) {Transient\\BBB\\opening};
-
-% Regular LNPs in blood
-\foreach \pos in {(2, 5.9), (4, 6), (6, 5.8), (7.5, 6.1)} {
-    \node[lnp] at \pos {};
-}
-
-% Brain parenchyma (bottom)
-\draw[thick, fill=purple!5] (0.5, 1) rectangle (8.5, 4);
-\node[font=\small\bfseries] at (4.5, 4.2) {Brain Parenchyma};
-
-% LNPs delivered to brain (more concentrated)
-\foreach \pos in {(3.5, 3.3), (4.5, 3), (5.5, 3.2), (3, 2.5), (4, 2.2), (5, 2.7), (6, 2.4), (2.5, 2.8), (6.5, 3)} {
-    \node[lnp] at \pos {};
-}
-
-% GBM tumor cells
-\draw[fill=red!40, draw=black, thick] (4.5, 2.5) ellipse (0.75cm and 0.5cm);
-\node[font=\small\bfseries] at (4.5, 2.5) {GBM};
-
-% Arrows showing enhanced delivery
-\draw[arrow, green!60!black, ultra thick] (4.5, 4.3) -- (4.5, 3.2);
-\node[font=\small\bfseries, text width=2cm, align=center] at (6.5, 3.8) {Variable\\2--10-fold\\(human LNPs)};
-
-% Legend box
-\draw[thick, rounded corners, fill=white] (1, -0.5) rectangle (8, 0.5);
-\node[font=\footnotesize, text width=6.5cm, align=left] at (4.5, 0) {
-\textbf{Key:} \textbf{A.} RVG/TfR peptides enable transcytosis ($\sim$10$\times$ preclinical).
-\textbf{B.} FUS + microbubbles open BBB (2--10$\times$ for large molecules in humans).
+%--- Legend ---
+\draw[thick,rounded corners,fill=white] (1,-0.5) rectangle (8,0.5);
+\node[font=\footnotesize,text width=6.5cm,align=left] at (4.5,0){
+\textbf{Key:}
+\textbf{A.}~RVG/TfR peptides enable transcytosis
+($\sim$10$\times$ in preclinical rodent models; human data limited).
+\textbf{B.}~FUS + microbubbles open BBB transiently
+(magnitude for large mRNA-LNP payloads in GBM remains to be established).
 };
-
 \end{tikzpicture}
-\caption{Comparative blood-brain barrier penetration strategies using peptide-modified LNPs and focused ultrasound with microbubbles. \textbf{(A)} Peptide-modified lipid nanoparticles (LNPs) conjugated with RVG or TfR-targeting peptides undergo receptor-mediated transcytosis across brain endothelium, achieving approximately 10-fold enhancement in preclinical models. Human translation requires validation. \textbf{(B)} Focused ultrasound (FUS) with systemically administered microbubbles creates transient, reversible BBB opening through acoustic cavitation. Enhancement for large therapeutic molecules like LNPs in human applications is variable (typically 2--10-fold) depending on molecular characteristics and patient-specific factors. Both approaches require further clinical validation in GBM populations.}
+\caption{%
+BBB penetration strategies discussed in the published literature for
+potential delivery of mRNA-LNP constructs to GBM.
+\textbf{(A)}~Peptide-modified LNPs conjugated with RVG or TfR-targeting peptides
+undergo receptor-mediated transcytosis.
+Approximately 10-fold enhancement has been reported in preclinical rodent models;
+human translational data remain limited~\citep{han2025}.
+\textbf{(B)}~Focused ultrasound with systemic microbubbles creates transient,
+reversible BBB opening.
+Enhancement for large therapeutic payloads such as mRNA-LNPs
+in human GBM remains under investigation;
+the magnitude achievable for mRNA-LNP delivery has not yet
+been established~\citep{idbaih2019}.
+Both strategies require further clinical validation in GBM.
+Figures are schematic and not drawn to scale.
+}
 \label{fig:bbb}
 \end{figure}
 
 \subsection{Checkpoint Blockade Integration}
-The vaccine approach could be designed to synergize with anti-PD-1 therapy. Vaccine-induced activation upregulates PD-L1 on tumor cells and APCs---a resistance mechanism that checkpoint inhibitors might exploit~\citep{chen2024}.
 
-Timing would be critical. Anti-PD-1 administration could begin 1--2 weeks post-vaccination, when T-cell infiltration might peak but before exhaustion sets in. This could potentially convert checkpoint blockade from ineffective monotherapy (as seen in CheckMate trials) to a strategy that releases vaccine-primed, tumor-specific T cells.
+Published preclinical and clinical reasoning describes potential synergy
+between vaccine-induced immune activation and anti-PD-1 therapy.
+Vaccine-induced T-cell activation upregulates PD-L1 on tumor cells
+and antigen-presenting cells; published mechanistic literature identifies
+this upregulation as the target checkpoint inhibitors are designed
+to counteract~\citep{lim2018}.
+The timing of checkpoint inhibition relative to vaccination remains
+an open question in GBM. Intervals proposed from other tumor types
+would require independent empirical testing in GBM before application.
 
-\textbf{Important caveat:} The optimal timing of checkpoint inhibition relative to vaccination remains uncertain in GBM. The 1--2 week interval is extrapolated from other tumor types and preclinical models. GBM's unique immunosuppressive microenvironment and BBB considerations may require different timing strategies that would need to be determined empirically through clinical trials.
+Published authors note important uncertainty on this point:
+the optimal timing of checkpoint inhibition relative to vaccination
+in GBM is not established.
+The proposed interval is extrapolated from melanoma and lung cancer models.
+GBM's immunosuppressive microenvironment and BBB may require
+different timing, and this would need to be determined empirically
+through clinical trials by qualified investigators~\citep{latzer2024}.
 
-This mechanistic framework suggests a self-sustaining loop: innate priming recruits and activates APCs, neoantigen presentation drives clonal T-cell expansion, BBB-penetrating delivery ensures intratumoral access, and checkpoint blockade maintains effector function. However, the actual efficacy of this integrated approach in human GBM patients remains to be established through rigorous preclinical and clinical investigation.
+The integrated mechanistic model described in the literature---innate priming
+recruiting and activating antigen-presenting cells,
+neoantigen presentation driving clonal T-cell expansion,
+enhanced CNS delivery enabling intratumoral access,
+and checkpoint blockade sustaining effector function---represents
+a conceptual framework for experimental investigation.
+Whether this framework translates to meaningful clinical benefit in GBM
+patients is not established and cannot be determined from
+literature synthesis alone.
 
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
-    font=\sffamily,
-    scale=0.85,
-    every node/.style={transform shape},
-    % Node styles
-    lnp/.style={circle, draw=black, fill=yellow!60, minimum size=1.2cm, align=center, font=\tiny\bfseries},
-    cell/.style={ellipse, draw=black, thick, minimum width=2cm, minimum height=1.2cm, align=center, fill=blue!15, font=\small},
-    tumor/.style={ellipse, draw=red!80, thick, fill=red!30, minimum width=1.8cm, minimum height=1.2cm, align=center, font=\small\bfseries},
-    tcell/.style={ellipse, draw=green!70, thick, fill=green!20, minimum width=1.5cm, minimum height=1cm, align=center, font=\small},
+    font=\sffamily, scale=0.82, every node/.style={transform shape},
+    lnp/.style={circle, draw=black, fill=yellow!60, minimum size=1.15cm,
+                align=center, font=\tiny\bfseries},
+    cell/.style={ellipse, draw=black, thick, minimum width=1.9cm,
+                 minimum height=1.1cm, align=center,
+                 fill=blue!15, font=\small},
+    tumor/.style={ellipse, draw=red!80, thick, fill=red!30,
+                  minimum width=1.7cm, minimum height=1.1cm,
+                  align=center, font=\small\bfseries},
+    tcell/.style={ellipse, draw=green!70, thick, fill=green!20,
+                  minimum width=1.4cm, minimum height=0.95cm,
+                  align=center, font=\small},
     arrow/.style={-Stealth, ultra thick},
-    process/.style={rectangle, draw, rounded corners, fill=orange!20, minimum width=2.5cm, minimum height=0.9cm, align=center, font=\footnotesize},
+    process/.style={rectangle, draw, rounded corners, fill=orange!20,
+                    minimum width=2.4cm, minimum height=0.85cm,
+                    align=center, font=\footnotesize},
 ]
-
-% Title
-\node[font=\Large\bfseries] at (0, 8) {Integrated Vaccine Mechanism};
-
-% Step 1: LNP with components
-\node[lnp] (lnp) at (-6, 6) {mRNA-LNP\\[0.1cm]poly(I:C)\\RIG-I\\IL-12\\Neoantigens};
-\node[font=\small, above=0.2cm of lnp] {Hybrid Vaccine};
-
-% Step 2: Dendritic Cell
-\node[cell] (dc) at (-1, 6) {Dendritic\\Cell\\(DC)};
-
-% Arrow 1: LNP to DC
-\draw[arrow, blue!70] (lnp) -- (dc) node[midway, above, font=\footnotesize, text width=2cm, align=center] {Uptake \&\\Activation};
-
-% Step 3: DC processes
-\node[process] (process1) at (-1, 4) {MHC-I loading\\Co-stimulation\\(CD80/86)};
-\node[process] (process2) at (-1, 2.5) {IFN-$\alpha$/$\beta$\\IL-12 secretion\\Chemokines};
-
-% Arrows from DC to processes
-\draw[arrow, orange!70] (dc) -- (process1);
-\draw[arrow, orange!70] (dc) -- (process2);
-
-% Step 4: T Cell Activation
-\node[tcell] (tcell) at (4, 6) {CD8$^+$\\T Cell};
-
-% Arrow: DC to T cell
-\draw[arrow, green!60!black] (dc) -- (tcell) node[midway, above, font=\footnotesize, text width=2cm, align=center] {Antigen\\Presentation};
-
-% Step 5: T Cell Expansion
-\node[tcell] (tcell_expanded) at (4, 3.5) {Effector\\Memory\\T Cells};
-\draw[arrow, green!60!black] (tcell) -- (tcell_expanded) node[midway, right, font=\footnotesize, text width=1.5cm, align=left] {Clonal\\Expansion};
-
-% Step 6: BBB Crossing
-\node[process, fill=purple!20] (bbb) at (4, 1.5) {BBB\\Penetration\\(FUS / Peptide-LNP)};
-\draw[arrow, purple!70] (tcell_expanded) -- (bbb);
-
-% Step 7: Tumor
-\node[tumor] (tumor) at (4, -1) {GBM\\Tumor};
-
-% Arrow: T cells to tumor
-\draw[arrow, red!70, line width=2pt] (bbb) -- (tumor) node[midway, right, font=\footnotesize, text width=1.8cm, align=left] {Tumor\\Infiltration};
-
-% Step 8: Checkpoint Blockade
-\node[process, fill=cyan!20, minimum width=3cm] (checkpoint) at (-1, -1) {Anti-PD-1\\Checkpoint\\Blockade\\(1--2 weeks post-vax)};
-
-% Arrow: checkpoint to tumor interaction
-\draw[arrow, cyan!70, dashed] (checkpoint) to[out=0, in=180] (tumor);
-\node[font=\footnotesize, text width=2cm, align=center] at (1.5, -1.5) {Release from\\Exhaustion};
-
-% Feedback arrow
-\draw[arrow, dashed, gray, thick] (tumor) to[out=135, in=225] node[midway, left, font=\footnotesize, text width=1.5cm, align=center] {Tumor\\Killing} (-1, 3);
-
-% Legend/Notes box
-\draw[thick, rounded corners, fill=yellow!10] (-6.5, -3) rectangle (6.5, -2.2);
-\node[font=\footnotesize, text width=12cm, align=left] at (0, -2.6) {
-\textbf{Mechanism Summary:} mRNA-LNPs deliver innate primers (poly(I:C), RIG-I, IL-12) + neoantigens to dendritic cells $\rightarrow$ DC activation + antigen presentation $\rightarrow$ CD8$^+$ T-cell priming $\rightarrow$ BBB crossing via FUS or peptide-LNPs $\rightarrow$ tumor infiltration $\rightarrow$ checkpoint blockade releases effector function $\rightarrow$ GBM killing. Timing and dosing require empirical optimization through preclinical studies.
+\node[font=\Large\bfseries] at (0,8) {Conceptual Integrated Mechanism
+(Literature-Based)};
+\node[lnp] (lnp) at (-6,6)
+    {mRNA-LNP\\[2pt]poly(I:C)\\RIG-I\\IL-12\\Neoantigens};
+\node[font=\small,above=0.18cm of lnp] {Hybrid Vaccine (conceptual)};
+\node[cell] (dc) at (-1,6) {Dendritic\\Cell};
+\draw[arrow, blue!70] (lnp) -- (dc)
+    node[midway,above,font=\footnotesize,text width=2cm,align=center]
+    {Uptake \&\\Activation};
+\node[process] (process1) at (-1,4) {MHC-I loading\\Co-stim (CD80/86)};
+\node[process] (process2) at (-1,2.5)
+    {IFN-$\alpha$/$\beta$\\IL-12 secretion\\Chemokines};
+\draw[arrow,orange!70] (dc) -- (process1);
+\draw[arrow,orange!70] (dc) -- (process2);
+\node[tcell] (tcell) at (4,6) {CD8$^+$\\T Cell};
+\draw[arrow,green!60!black] (dc) -- (tcell)
+    node[midway,above,font=\footnotesize,text width=2cm,align=center]
+    {Antigen\\Presentation};
+\node[tcell] (tcell_e) at (4,3.5) {Effector\\Memory\\T Cells};
+\draw[arrow,green!60!black] (tcell) -- (tcell_e)
+    node[midway,right,font=\footnotesize,text width=1.5cm,align=left]
+    {Clonal\\Expansion};
+\node[process,fill=purple!20] (bbb) at (4,1.5)
+    {BBB Penetration\\(FUS / Peptide-LNP)};
+\draw[arrow,purple!70] (tcell_e) -- (bbb);
+\node[tumor] (tumor) at (4,-1) {GBM\\Tumor};
+\draw[arrow,red!70,line width=2pt] (bbb) -- (tumor)
+    node[midway,right,font=\footnotesize,text width=1.8cm,align=left]
+    {Tumor\\Infiltration};
+\node[process,fill=cyan!20,minimum width=3cm] (chk) at (-1,-1)
+    {Anti-PD-1\\Checkpoint Blockade\\(timing: empirical)};
+\draw[arrow,cyan!70,dashed] (chk) to[out=0,in=180] (tumor);
+\node[font=\footnotesize,text width=2cm,align=center] at (1.5,-1.5)
+    {Release from\\Exhaustion};
+\draw[arrow,dashed,gray,thick] (tumor)
+    to[out=135,in=225]
+    node[midway,left,font=\footnotesize,text width=1.5cm,align=center]
+    {Tumor\\Killing} (-1,3);
+\draw[thick,rounded corners,fill=yellow!8] (-6.5,-3) rectangle (6.5,-2.1);
+\node[font=\footnotesize,text width=12.5cm,align=left] at (0,-2.55){
+\textbf{Summary (conceptual, literature-derived):}
+mRNA-LNPs deliver innate primers + neoantigens to dendritic cells
+$\rightarrow$ DC activation + antigen presentation
+$\rightarrow$ CD8$^+$ T-cell priming
+$\rightarrow$ BBB crossing
+$\rightarrow$ tumor infiltration
+$\rightarrow$ checkpoint blockade sustains effector function.
+Each arrow represents a mechanistic step requiring experimental validation.
+Timing and dosing parameters are not established for this integrated construct.
 };
-
 \end{tikzpicture}
-\caption{Proposed integrated mechanism of hybrid mRNA vaccine for GBM immunotherapy. The vaccine combines innate immune primers (poly(I:C), RIG-I ligands, IL-12 mRNA) with patient-specific neoantigen mRNA in lipid nanoparticles. Dendritic cell uptake triggers activation, antigen processing, and MHC-I presentation to prime CD8$^+$ T cells. BBB penetration via focused ultrasound or peptide-modified LNPs enables tumor infiltration. Timed checkpoint blockade (1--2 weeks post-vaccination) could potentially sustain effector function against local immunosuppression. This framework represents a conceptual synthesis requiring experimental validation across each mechanistic step.}
+\caption{%
+Conceptual integrated mechanism of the hybrid mRNA vaccine approach
+as synthesized from published literature.
+Each mechanistic step is grounded in published preclinical or early clinical
+studies; however, the integrated sequence has not been tested in human subjects
+in this combined form.
+All specific parameters (timing, dosing, sequence of interventions)
+would require empirical determination through qualified preclinical
+and clinical investigation.
+}
 \label{fig:mechanism}
 \end{figure}
 
 % ============================================================================
-% SAFETY AND DOSING CONSIDERATIONS — REFRAMED
+\section{Safety and Dosing: Published Evidence and Reported Considerations}
 % ============================================================================
-\section{Safety and Dosing Considerations}
 
-Translation of this conceptual framework to clinical application would require extensive safety assessment and dose optimization studies. The following sections outline potential safety considerations based on published literature, recognizing that actual human dosing would need to be determined through systematic preclinical and Phase I trials.
+The following section reviews safety and dosing information reported in
+published clinical and preclinical studies.
+It does not constitute dosing recommendations, clinical guidance,
+or a toxicology assessment.
+Specific numerical values are drawn from cited published sources
+and are presented as reported findings, not as proposed parameters
+for any new therapeutic program.
+Any actual human dosing would be determined by qualified investigators
+through systematic preclinical characterization and Phase~I
+dose-escalation trials under appropriate regulatory oversight.
 
-\subsection{Component-Specific Safety Profiles}
-Each vaccine component has distinct safety considerations derived from published clinical and preclinical studies.
+\subsection{Poly(I:C) and RIG-I Ligands}
 
-\subsubsection{Poly(I:C) and RIG-I Ligands}
-Poly(I:C) has been tested in cancer vaccine trials at doses of 1--20~mg systemically, with dose-limiting toxicities including flu-like symptoms, transient transaminase elevation, and hypotension at higher doses~\citep{ammi2015}. When formulated in LNPs for local delivery, doses may be substantially lower (estimated 100--500~$\mu$g range based on preclinical studies), potentially reducing systemic toxicity while maintaining local adjuvant effects.
+% ATTRIBUTION
+Ammi et al.~\citep{ammi2015} report that published cancer vaccine trials
+have tested poly(I:C) systemically at doses of 1--20~mg,
+with dose-limiting toxicities including flu-like symptoms,
+transient transaminase elevation, and hypotension at higher doses.
+Published preclinical work with local LNP delivery documents substantially
+lower doses producing local adjuvant effects,
+in the 100--500~$\mu$g range in the reported models~\citep{ammi2015}.
 
-RIG-I ligands have shown promising safety in early trials when delivered as naked RNA oligonucleotides. Type I interferon induction is self-limiting due to negative feedback loops, though monitoring for autoimmune activation would be prudent given the pathway's role in lupus and other inflammatory conditions~\citep{jiang2023}.
+% JUDGMENT
+These findings support a GRADE~C interpretation that local LNP-delivered
+poly(I:C) is likely to produce adjuvant effects at doses below
+the systemic DLT range established in published clinical trials.
 
-\textbf{Proposed safety threshold (requiring validation):} Combined poly(I:C) + RIG-I ligand doses should potentially remain below levels that trigger systemic IFN-$\alpha$ concentrations $>$100 pg/mL (associated with flu-like symptoms) while achieving local concentrations sufficient for DC activation. This threshold would need to be established through dose-escalation studies.
+% LIMITS
+The available evidence does not establish a safe or effective dose range
+for intracranial poly(I:C) delivery in humans;
+the preclinical local dose range cannot be extrapolated to
+human intracranial administration without dedicated dose-finding studies.
+Published authors note that monitoring for autoimmune activation
+would be appropriate given the RIG-I pathway's established role
+in inflammatory conditions~\citep{ammi2015}.
 
-\subsubsection{IL-12 mRNA}
-IL-12 has a narrow therapeutic window. Systemic recombinant IL-12 protein caused severe toxicities in 1990s trials, including hepatotoxicity, hematologic suppression, and fatal outcomes at doses exceeding 500~ng/kg/week~\citep{lai2018}. However, mRNA delivery offers potential advantages: transient local expression (24--72h), lower peak concentrations compared to protein bolus, and LNP-mediated tissue targeting.
+\subsection{IL-12 mRNA}
 
-Preclinical studies in hepatocellular carcinoma used intratumoral IL-12 mRNA-LNP doses up to 12~$\mu$g with excellent tolerability~\citep{aunins2025,lai2018}. Extrapolating to human GBM would require consideration of brain-specific factors including potential for vasogenic edema and the consequences of inflammatory cytokine release in a confined intracranial space.
+% ATTRIBUTION
+Systemic administration of recombinant IL-12 protein demonstrated a
+narrow therapeutic window in early clinical experience, with severe
+toxicities including hepatotoxicity and hematologic suppression
+at higher dose levels---a well-established finding in the oncology
+literature predating the studies cited in this synthesis.
+Liu et al.~\citep{liu2022} report acceptable tolerability of
+intratumoral IL-12 mRNA-LNP administration at the doses
+examined in murine tumor models.
+Published work on mRNA delivery identifies potential advantages
+over protein administration: transient local expression (24--72~hours),
+lower peak concentrations compared to protein bolus,
+and LNP-mediated tissue targeting; these advantages have been characterized
+in preclinical models and have not been validated for intracranial
+human delivery.
 
-\textbf{Proposed dosing approach (requiring validation):} Start at 1--2~$\mu$g IL-12 mRNA in Phase I, with escalation in 2-fold increments monitoring for cytokine release syndrome (fever, hypotension, elevated CRP/IL-6). Maximum dose could potentially reach 10--15~$\mu$g based on preclinical safety data, though brain-specific constraints may necessitate lower ceilings.
+% JUDGMENT
+These findings support a GRADE~C interpretation that IL-12 mRNA-LNP
+delivery is likely to produce a more favorable local tolerability profile
+than systemic recombinant IL-12 protein at equivalent immunologic doses,
+based on published preclinical characterization of mRNA expression kinetics.
 
-\textbf{Critical monitoring:} Serial MRI for vasogenic edema, serum IL-12 and IFN-$\gamma$ levels, complete blood counts, and liver function tests. Any grade 3+ neurological symptoms would trigger dose de-escalation.
+% LIMITS
+The available evidence does not establish a safe dose range for
+intracranial IL-12 mRNA delivery in humans.
+Extrapolation to human intracranial delivery requires consideration
+of brain-specific factors including vasogenic edema risk and
+the consequences of inflammatory cytokine release in a confined
+intracranial space, neither of which is addressed in published
+preclinical literature for this formulation.
+Dose determination is a question for qualified clinical investigators
+through systematic Phase~I dose-escalation trials under appropriate
+regulatory oversight.
 
-\subsubsection{Neoantigen mRNA}
-Neoantigen-encoding mRNA has demonstrated excellent safety in melanoma and pancreatic cancer trials, with no dose-limiting toxicities reported at doses up to 400~$\mu$g total mRNA~\citep{hilf2024,wang2025}. The primary theoretical risk is autoimmune cross-reactivity if predicted epitopes share homology with self-antigens, though stringent bioinformatic filtering should minimize this.
+\subsection{Neoantigen mRNA}
 
-For GBM, encoding 5--15 neoantigens (constrained by low mutation burden) at approximately 20--40~$\mu$g mRNA per epitope would yield total doses of 100--600~$\mu$g, consistent with established safety profiles.
+% ATTRIBUTION
+Published melanoma and pancreatic cancer mRNA vaccine trials have reported
+no dose-limiting toxicities with neoantigen-encoding mRNA
+at doses up to 400~$\mu$g total mRNA; this figure originates in
+primary BNT111/BNT122 program reporting and is summarized
+in published reviews~\citep{onkar2026}.
+Latzer et al.~\citep{latzer2024} report a GBM-specific real-world series
+using personalized peptide vaccines, not mRNA; the 400~$\mu$g figure
+does not derive from GBM mRNA trials.
+The principal risk identified in published literature
+is autoimmune cross-reactivity if predicted epitopes share homology
+with self-antigens; bioinformatic filtering is described as the
+primary mitigation step in published programs.
 
-\subsection{Manufacturing Timeline Considerations}
-Recent clinical studies report vaccine manufacturing timelines of approximately 2--4 weeks from tumor sequencing to GMP-grade product~\citep{wang2025,hilf2024}. This timeline includes:
+% JUDGMENT
+These findings support a GRADE~B interpretation that neoantigen mRNA
+doses in the range established in melanoma and pancreatic cancer trials
+are likely to be tolerated without dose-limiting toxicity,
+based on published clinical trial data in non-GBM solid tumors.
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Whole-exome + transcriptome sequencing: 5--7 days
-\item Bioinformatic neoantigen prediction and prioritization: 2--3 days
-\item mRNA synthesis and purification: 3--5 days
-\item LNP formulation with innate primers: 2--3 days
-\item Peptide conjugation (if using peptide-modified LNPs): 3--5 days
-\item Quality control testing (sterility, endotoxin, RNA integrity): 5--7 days
-\end{itemize}
+% LIMITS
+The available evidence does not establish a safe or immunogenic dose
+for neoantigen mRNA in GBM specifically.
+GBM's low mutational burden constrains neoantigen number,
+potentially limiting total mRNA dose and epitope redundancy
+compared to trials in higher-TMB tumors.
+The available evidence does not establish whether dose levels
+tolerated in non-GBM trials are achievable or sufficient in GBM
+patients with reduced neoantigen yield.
 
-\textbf{Realistic estimate:} 2--4 weeks represents an aggressive but potentially achievable timeline for academic medical centers with established GMP facilities. However, this assumes streamlined regulatory pathways, no manufacturing failures requiring re-synthesis, and immediate availability of sequencing and formulation capacity. Commercial manufacturing at scale could face longer timelines, particularly for peptide-modified LNPs requiring specialized chemistry.
+\subsection{Manufacturing Timelines}
 
-\textbf{Clinical workflow integration:} A 2--4 week manufacturing window could potentially align with standard GBM care: patients undergo maximal safe resection, begin concurrent temozolomide/radiation (6 weeks), and receive first vaccine dose during or immediately after chemoradiation. This timeline is feasible but requires careful coordination and may not accommodate emergency situations or rapid tumor progression.
+% ATTRIBUTION
+Published programs describe personalized cancer vaccine production
+as involving sequential steps including whole-exome and transcriptome
+sequencing, bioinformatic neoantigen prioritization,
+mRNA synthesis and purification, LNP formulation, and quality control
+testing~\citep{onkar2026}.
+Published authors document increasingly streamlined manufacturing
+workflows for personalized cancer vaccines~\citep{onkar2026,latzer2024};
+real-world timelines remain dependent on platform design,
+institutional infrastructure, release testing requirements,
+and regulatory coordination.
+
+% JUDGMENT
+These findings support a GRADE~C interpretation that manufacturing
+timelines for personalized mRNA-LNP constructs are likely to be
+longer in practice than published best-case figures, particularly
+for multi-component or peptide-modified LNP products where
+GMP-grade conjugation methods add process complexity.
+
+% LIMITS
+The available evidence does not establish a reliable manufacturing
+timeline for the specific multi-component hybrid construct described
+in this synthesis; published timelines derive from simpler
+single-component personalized vaccine platforms.
+Compatibility with GBM post-resection clinical workflows requires
+institutional coordination and the available evidence does not
+establish that all patients or clinical scenarios can be
+accommodated~\citep{onkar2026}.
 
 \subsection{Focused Ultrasound Safety}
-Clinical FUS trials in GBM have demonstrated safety with transient mild adverse events~\citep{chen2024fus,manfredi2024}. The most common issues include:
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Headache (5--10\% of sessions, typically mild, self-resolving)
-\item Transient vasogenic edema visible on MRI (5\%, usually asymptomatic)
-\item Petechial hemorrhage (rare, $<$2\%, generally without clinical sequelae)
-\end{itemize}
+% ATTRIBUTION
+Idbaih et al.~\citep{idbaih2019} report that published GBM clinical trials
+of FUS-mediated BBB disruption document transient mild adverse events
+that were manageable under monitored conditions,
+including transient headache and, in a subset of sessions,
+radiographic evidence of edema without permanent sequelae.
+Published literature identifies GBM-specific risks including potential
+disruption of already-compromised tumor vasculature and edema
+in patients with limited intracranial reserve.
 
-However, GBM-specific risks include potential disruption of already compromised tumor vasculature and edema in patients with limited intracranial reserve. Dose-finding would need to establish acoustic pressure thresholds that achieve adequate BBB opening (confirmed by gadolinium MRI) without triggering symptomatic edema or hemorrhage.
+% JUDGMENT
+These findings support a GRADE~B interpretation that FUS-mediated
+BBB disruption is likely safe for multiple monitored sessions
+in appropriately selected GBM patients, based on published human
+clinical trial data; serious adverse events have been rare in
+published trials at the acoustic parameters tested.
 
-\textbf{Proposed FUS parameters (requiring validation):} Acoustic pressure 0.4--0.6 MPa, frequency 220--250 kHz, pulse duration 10 ms, with real-time MR thermometry to ensure temperature rise $<$2°C. Treatment volumes should potentially be limited to resection cavity margins rather than entire infiltrative tumor to minimize edema risk.
+% LIMITS
+The available evidence does not establish optimal acoustic parameters
+for FUS-mediated delivery of large therapeutic payloads such as
+mRNA-LNPs in GBM; this remains an active area of investigation
+beyond the scope of the current verified literature~\citep{idbaih2019}.
+Safety data from published trials derive from parameters optimized
+for small-molecule or contrast agent delivery; parameters required
+for mRNA-LNP-sized payloads may differ and require independent
+safety characterization.
 
 % ============================================================================
-% VALIDATION ROADMAP — REFRAMED AS PROPOSED APPROACH
+\section{Validation Roadmap: Drawing on Analogous Published Programs}
 % ============================================================================
-\section{Proposed Validation Roadmap}
 
-Translation of this conceptual framework to clinical application would require systematic validation through multiple experimental stages. The following roadmap outlines a potential progression from computational modeling to Phase I trials, recognizing that each stage would require expert oversight and institutional partnerships.
+The following roadmap draws on published translational oncology programs
+to outline how experimental validation of a hybrid mRNA vaccine concept
+for GBM might be structured.
+It is not a proposed research protocol from this author,
+who lacks the institutional affiliation, clinical expertise,
+and domain authority to propose or execute such a program.
+It represents a literature-based account of how analogous programs
+have been developed, organized around the stages that published
+translational frameworks describe~\citep{mendezgomez2024}.
 
 \subsection{Stage 1: Computational Modeling and Optimization}
-Initial validation could begin with in-silico approaches to optimize key parameters before committing to costly wet-lab experiments.
 
-\subsubsection{Pharmacokinetic/Pharmacodynamic Modeling}
-Computational models could predict:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item LNP biodistribution following systemic or intratumoral injection
-\item Time-concentration profiles for IL-12, IFN-$\gamma$, and other cytokines
-\item Optimal dosing intervals to maintain T-cell activation without inducing tolerance
-\item FUS parameter optimization (pressure, frequency, duty cycle) for safe BBB opening
-\end{itemize}
+Published translational programs typically begin with in-silico approaches
+to optimize parameters before committing to wet-lab experiments.
+For a hybrid mRNA vaccine, published work in related areas identifies
+computational modeling as an approach to address LNP biodistribution,
+cytokine time-concentration profiles, optimal dosing intervals,
+and FUS parameter optimization.
 
-Existing physiologically-based pharmacokinetic (PBPK) frameworks for LNPs could be adapted to incorporate brain-specific compartments and FUS-mediated permeability changes. Sensitivity analyses would identify critical parameters requiring empirical validation.
+Published physiologically-based pharmacokinetic (PBPK) frameworks
+for LNPs have been described in the literature and could, according to
+published authors, be adapted to incorporate brain-specific compartments
+and FUS-mediated permeability changes~\citep{idbaih2019}.
 
-\subsubsection{Neoantigen Selection Algorithms}
-Machine learning models trained on existing neoantigen vaccine trials could refine epitope prediction beyond simple MHC binding affinity. Potential features to incorporate include:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item T-cell receptor repertoire diversity (using publicly available databases)
-\item Tumor antigen expression heterogeneity (from single-cell RNA-seq)
-\item Predicted immunogenicity scores accounting for peptide stability and processing
-\item Sequence conservation across tumor regions to minimize escape mutations
-\end{itemize}
-
-Validation would compare computational predictions against actual immune responses in prior neoantigen trials, though GBM-specific training data are limited.
+For neoantigen selection, published programs describe machine learning
+approaches trained on prior trial data to refine epitope prediction
+beyond MHC binding affinity, incorporating T-cell receptor repertoire
+data and tumor antigen expression heterogeneity~\citep{latzer2024}.
 
 \subsection{Stage 2: In-Vitro Validation}
-Cell-based assays could establish proof-of-concept for key mechanisms before animal studies.
 
-\subsubsection{Dendritic Cell Activation Assays}
-Primary human dendritic cells could be isolated from healthy donor PBMCs and exposed to vaccine formulations at varying doses. Readouts might include:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Surface marker upregulation (CD80, CD86, MHC-II) by flow cytometry
-\item Cytokine secretion (IL-12p70, IFN-$\alpha$, TNF-$\alpha$) by ELISA or multiplex assays
-\item Antigen presentation efficiency using MHC-peptide tetramers
-\item T-cell co-culture experiments to assess priming capacity
-\end{itemize}
+Published translational programs use cell-based assays to establish
+proof-of-concept before animal studies.
+For a dendritic cell activation arm, published programs have used
+primary human dendritic cells isolated from healthy donor PBMCs,
+with readouts including surface marker upregulation,
+cytokine secretion, and T-cell co-culture priming capacity~\citep{onkar2026}.
 
-These experiments would establish optimal ratios of innate primers to neoantigen mRNA and identify dose thresholds for activation versus toxicity.
+Published BBB model systems include transwell systems with human brain
+microvascular endothelial cells for testing LNP transcytosis efficiency.
+Published authors consistently note limitations of in-vitro BBB models:
+absence of astrocyte interactions, pericyte coverage, and physiological
+shear stress require that in-vitro results be confirmed in vivo.
 
-\subsubsection{BBB Penetration Models}
-Transwell systems with human brain microvascular endothelial cells could model BBB crossing. Experiments might test:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Peptide-LNP transcytosis efficiency compared to unmodified controls
-\item Impact of different peptide densities (5\%, 10\%, 20\% surface coverage)
-\item FUS-mimicking studies using transient electrical pulses to simulate tight junction disruption
-\item Permeability coefficients for different LNP sizes (80--120 nm range)
-\end{itemize}
+\subsection{Stage 3: Patient-Derived Xenograft Studies}
 
-However, in-vitro BBB models have significant limitations—they lack astrocyte interactions, pericyte coverage, and physiological shear stress—so results would require confirmation in vivo.
+Published GBM research programs use orthotopic patient-derived xenograft
+(PDX) models to provide translational validation.
+Published literature describes challenges in selecting appropriate models
+for immunotherapy studies: humanized NSG mice reconstituted with
+autologous patient PBMCs enable assessment of vaccine-induced T-cell responses
+but face graft-versus-host disease as a confounding factor;
+syngeneic mouse models (GL261, CT-2A) are immunocompetent but
+sacrifice patient-specific neoantigen heterogeneity~\citep{mendezgomez2024}.
 
-\subsection{Stage 3: Patient-Derived Xenograft (PDX) Studies}
-Orthotopic PDX models using surgically resected GBM specimens could provide translational validation in immunocompetent settings.
+Published preclinical programs for analogous GBM immunotherapy
+combinations have used comparative experimental designs
+with standard-of-care control arms and stepwise addition
+of therapeutic components to assess individual and combined
+contributions~\citep{liu2022,sayour2018}.
 
-\subsubsection{Model Selection Considerations}
-Ideal PDX models would preserve:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Patient-specific neoantigen landscape (verified by sequencing)
-\item Tumor-infiltrating lymphocyte populations (requiring humanized mice)
-\item BBB integrity around tumor margins
-\item Heterogeneous vascular permeability reflecting clinical GBM
-\end{itemize}
+\textbf{Published benchmarks for preclinical advancement.}\quad
+Published translational frameworks note that meaningful advancement
+toward early-phase clinical consideration typically requires
+demonstration of antitumor activity substantially exceeding
+standard-of-care controls, demonstrable intratumoral immune engagement,
+and an acceptable neurological safety profile in relevant animal models.
+Specific thresholds vary across published programs and institutional review.
 
-Humanized NSG mice reconstituted with autologous patient PBMCs could enable assessment of vaccine-induced T-cell responses, though graft-versus-host disease remains a confounding factor. Alternative approaches might use fully immunocompetent syngeneic mouse models (GL261, CT-2A) engineered to express human neoantigens, though this sacrifices patient-specific heterogeneity.
+\subsection{Stage 4: Phase I Clinical Trial Design Elements}
 
-\subsubsection{Experimental Design}
-A representative PDX study might compare:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item \textbf{Group 1:} Standard of care (temozolomide)
-\item \textbf{Group 2:} Neoantigen mRNA vaccine alone (without innate priming)
-\item \textbf{Group 3:} Hybrid vaccine (neoantigens + poly(I:C) + RIG-I + IL-12)
-\item \textbf{Group 4:} Hybrid vaccine + FUS-mediated delivery
-\item \textbf{Group 5:} Hybrid vaccine + FUS + anti-PD-1 checkpoint blockade
-\end{itemize}
+Published Phase~I trials in GBM neoantigen vaccines and FUS-mediated
+BBB disruption provide the basis for the following description
+of trial elements~\citep{latzer2024,idbaih2019}.
+This section describes published trial design features from analogous programs.
+It does not constitute a proposed protocol from this author.
 
-Primary endpoints could include tumor volume (MRI), overall survival, and immune infiltrate characterization (flow cytometry, multiplex immunofluorescence). Exploratory endpoints might assess circulating tumor DNA, cytokine profiles, and peripheral T-cell receptor sequencing.
+Published GBM neoantigen vaccine trials have typically enrolled newly
+diagnosed patients with planned gross total resection,
+Karnofsky Performance Status $\geq$70,
+and adequate tumor tissue for sequencing~\citep{latzer2024,onkar2026}.
+Exclusion criteria in published programs include active autoimmune disease,
+immunosuppression, and insufficient neoantigen candidates.
 
-\textbf{Critical success criteria:} To justify Phase I progression, the integrated approach (Group 5) should demonstrate:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item $\geq$50\% tumor volume reduction versus standard of care
-\item $\geq$2-fold survival extension
-\item Demonstrable CD8$^+$ T-cell infiltration into tumor core (not just margins)
-\item Manageable safety profile with no severe neurological toxicity
-\end{itemize}
+Published treatment schemas integrate vaccine administration with
+standard temozolomide and radiotherapy, using manufacturing periods
+to align production timelines with clinical care windows.
+Published programs have used 3+3 dose escalation designs with
+predefined DLT criteria~\citep{latzer2024}.
 
-\subsection{Stage 4: Phase I Clinical Trial Design}
-Assuming favorable preclinical data, a potential Phase I trial design might incorporate the following elements.
+Published GBM neoantigen vaccine programs have specifically addressed
+the interaction between temozolomide-induced lymphodepletion
+and vaccine-induced immune responses.
+Temozolomide causes dose-dependent lymphopenia, which can reduce
+circulating effector T-cell counts; however, published programs note
+that this lymphopenic window may simultaneously enable homeostatic
+proliferation of vaccine-primed T cells, creating a favorable
+reconstitution environment if vaccination is timed appropriately
+relative to TMZ cycles.
+The available published evidence does not establish the optimal
+TMZ-to-vaccine timing interval for GBM, and this parameter
+would require empirical determination in any prospective trial design.
 
-\subsubsection{Patient Population}
-\textbf{Inclusion criteria (representative):}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Newly diagnosed GBM with planned gross total resection
-\item Age 18--70 years, KPS $\geq$70
-\item Adequate tumor tissue for sequencing (minimum 500 mg)
-\item Tumor accessible for FUS targeting (supratentorial, $>$1 cm from ventricles)
-\item No contraindications to MRI or gadolinium contrast
-\end{itemize}
+Published immunogenicity endpoints in neoantigen vaccine trials include
+vaccine-specific T-cell responses by ELISpot and tetramer staining,
+circulating tumor DNA dynamics, and advanced imaging using RANO criteria.
+Published programs have also examined CSF and plasma pharmacokinetics,
+peripheral immune phenotyping, and quality-of-life assessments~\citep{latzer2024}.
 
-\textbf{Exclusion criteria (representative):}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Active autoimmune disease or immunosuppression
-\item Prior cranial radiation (for newly diagnosed cohort)
-\item Insufficient neoantigen candidates ($<$5 high-quality epitopes)
-\item Pregnancy or unwillingness to use contraception
-\end{itemize}
+\subsection{Stage 5: Biomarker Development}
 
-\subsubsection{Treatment Schema}
-A potential treatment timeline could follow standard GBM care with vaccine integration:
+Published neoantigen vaccine programs describe concurrent biomarker
+development to identify predictive and pharmacodynamic markers.
+Potential baseline predictive factors discussed in published literature
+include neoantigen quantity and quality, baseline immune infiltrate
+composition, mutational signatures associated with DNA repair deficiency,
+HLA heterozygosity, and gut microbiome composition~\citep{latzer2024,onkar2026}.
 
-\textbf{Day 0:} Maximal safe resection, tumor tissue collection for sequencing
-
-\textbf{Days 1--21:} Manufacturing period (exome/transcriptome sequencing, neoantigen selection, vaccine production)
-
-\textbf{Days 21--63:} Standard chemoradiation (temozolomide 75 mg/m² + 60 Gy in 30 fractions)
-
-\textbf{Day 28:} First vaccine dose (during radiation week 2)
-\begin{itemize}[leftmargin=*,noitemsep]
-\item FUS-mediated BBB opening at resection cavity margins (30 min procedure)
-\item IV administration of hybrid mRNA-LNP vaccine (dose per escalation scheme)
-\item Timing: vaccine injection during FUS or within 2h of BBB opening
-\end{itemize}
-
-\textbf{Days 42, 56, 70:} Booster vaccine doses (q14d schedule) with FUS
-
-\textbf{Day 84 onward:} Anti-PD-1 therapy initiation (nivolumab 240 mg IV q2 weeks), continuing through 12 cycles or progression
-
-\textbf{Maintenance:} Monthly vaccine boosters for 6 months, then q3 months through 24 months
-
-\subsubsection{Dose Escalation Design}
-A standard 3+3 design could evaluate vaccine doses across three levels:
-
-\begin{itemize}[leftmargin=*,noitemsep]
-\item \textbf{Dose Level 1:} 50 $\mu$g total mRNA (innate primers: 1 $\mu$g IL-12, 100 $\mu$g poly(I:C); neoantigens: variable based on epitope count)
-\item \textbf{Dose Level 2:} 150 $\mu$g total mRNA (innate primers: 5 $\mu$g IL-12, 250 $\mu$g poly(I:C))
-\item \textbf{Dose Level 3:} 400 $\mu$g total mRNA (innate primers: 10 $\mu$g IL-12, 500 $\mu$g poly(I:C))
-\end{itemize}
-
-Dose-limiting toxicity (DLT) would be defined as any Grade $\geq$3 treatment-related adverse event occurring within 4 weeks of first dose, with special attention to:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Neurological toxicity (seizures, focal deficits, encephalopathy)
-\item Cytokine release syndrome (fever + hypotension + CRP $>$10 mg/dL)
-\item Vasogenic edema requiring $>$8 mg dexamethasone daily
-\item Intracranial hemorrhage
-\end{itemize}
-
-\subsubsection{Endpoints and Monitoring}
-\textbf{Primary endpoint:} Safety and tolerability (DLT rate, adverse event profile)
-
-\textbf{Secondary endpoints:}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Immunogenicity: vaccine-specific T-cell responses by ELISpot, tetramer staining, TCR sequencing
-\item BBB opening confirmation: gadolinium enhancement on MRI immediately post-FUS
-\item Pharmacokinetics: serial CSF and plasma sampling (if lumbar puncture feasible)
-\item Radiographic response: RANO criteria at 3, 6, 12 months
-\item Progression-free survival (PFS) and overall survival (OS)
-\end{itemize}
-
-\textbf{Exploratory endpoints:}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Circulating tumor DNA dynamics (clearance kinetics, molecular response)
-\item Peripheral immune phenotyping (flow cytometry, cytokine panels)
-\item Tumor tissue re-biopsy at progression (when feasible) to assess immune infiltrate and antigen loss
-\item Quality of life assessments (FACT-Br, neurocognitive testing)
-\end{itemize}
-
-\textbf{Imaging surveillance:}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item MRI brain with/without contrast: pre-surgery, pre-each vaccine dose, then monthly $\times$6, then q3 months
-\item FDG-PET at baseline, 3 months, 6 months (optional) to distinguish pseudoprogression from true progression
-\item Advanced imaging (perfusion MRI, MR spectroscopy) to assess treatment response
-\end{itemize}
-
-\subsection{Stage 5: Translational Biomarker Development}
-Parallel to clinical trial execution, systematic biomarker studies could identify predictive and pharmacodynamic markers.
-
-\subsubsection{Baseline Predictive Markers}
-Potential factors associated with response might include:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Neoantigen quantity and quality (number of high-affinity epitopes, clonality)
-\item Baseline immune infiltrate (CD8$^+$ density, PD-L1 expression)
-\item Mutational signatures (DNA repair deficiency, hypermutation)
-\item HLA heterozygosity (broader epitope presentation capacity)
-\item Gut microbiome composition (known to modulate checkpoint blockade response)
-\end{itemize}
-
-\subsubsection{Early Response Indicators}
-Monitoring for early signals of activity could enable adaptive trial design:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Circulating T-cell responses within 2 weeks of first dose (predictor of clinical benefit)
-\item ctDNA clearance kinetics (rapid decline associated with tumor control)
-\item Cytokine signatures in CSF or plasma (IFN-$\gamma$, IL-2, IL-15 elevation)
-\item Radiographic pseudoprogression (may indicate robust immune activation)
-\end{itemize}
-
-These biomarkers could inform go/no-go decisions for Phase II expansion and enable patient stratification in future randomized trials.
+Published programs describe early response indicators including
+circulating T-cell response kinetics, ctDNA clearance,
+and cytokine signatures in CSF or plasma.
+These markers have been used in published trials to inform go/no-go
+decisions for Phase~II expansion~\citep{mendezgomez2024}.
 
 \subsection{Regulatory and Manufacturing Considerations}
-Advancement to clinical trials would require:
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item \textbf{IND application to FDA:} Chemistry, Manufacturing, and Controls (CMC) data for LNP-mRNA production; preclinical safety/efficacy package; clinical protocol with statistical analysis plan
-\item \textbf{Institutional Review Board (IRB) approval:} Protocol review emphasizing patient safety, informed consent procedures, and data monitoring
-\item \textbf{GMP manufacturing capacity:} Partnership with academic GMP core facilities or contract manufacturing organizations capable of personalized vaccine production
-\item \textbf{FUS infrastructure:} Access to MRI-compatible FUS systems (e.g., InSightec Exablate Neuro) and trained operators
-\item \textbf{Multi-disciplinary team:} Neurosurgery, neuro-oncology, immunology, radiation oncology, radiology, and regulatory affairs expertise
-\end{itemize}
+Published regulatory literature and FDA guidance on personalized cancer
+vaccines identifies requirements including
+Chemistry, Manufacturing, and Controls (CMC) data for LNP-mRNA production,
+preclinical safety and efficacy packages,
+IRB approval with robust informed consent procedures,
+GMP manufacturing capacity (typically requiring partnership with established
+academic GMP facilities or contract manufacturers),
+FUS equipment and trained operators,
+and multidisciplinary team expertise spanning neurosurgery, neuro-oncology,
+immunology, radiation oncology, radiology, and regulatory affairs.
 
-\textbf{Realistic timeline estimate:} Assuming adequate funding and institutional support, progression from PDX validation to Phase I first patient enrollment could require 18--24 months for IND preparation, manufacturing scale-up, and regulatory approvals.
+Progression from PDX validation to Phase~I first patient enrollment
+typically requires substantial time for IND preparation,
+manufacturing scale-up, and regulatory approvals,
+with timelines dependent on funding, institutional capacity,
+and the complexity of the investigational product.
 
-% ============================================================================
-% DISCUSSION — REFRAMED WITH APPROPRIATE HUMILITY
 % ============================================================================
 \section{Discussion}
+% ============================================================================
 
-\subsection{Integration of Existing Therapeutic Modalities}
-This framework synthesizes three therapeutic approaches—mRNA vaccines, focused ultrasound, and checkpoint inhibition—that have each shown promise individually but failed to achieve durable GBM control in isolation. The rationale for integration rests on addressing GBM's three fundamental resistance mechanisms simultaneously rather than sequentially.
+\subsection{Mechanistic Rationale for Integration}
 
-Innate immune priming through poly(I:C), RIG-I ligands, and IL-12 could potentially convert immunologically cold tumors into inflamed microenvironments permissive to T-cell infiltration. Personalized neoantigen encoding might provide the specificity needed to avoid off-target autoimmunity while maximizing tumor recognition. BBB-penetrating delivery addresses the physical barrier that has limited systemic immunotherapy efficacy. Checkpoint blockade timing capitalizes on vaccine-induced PD-L1 upregulation to sustain effector function.
+Published literature provides a coherent mechanistic rationale for combining
+mRNA vaccines, focused ultrasound, and checkpoint inhibition
+in GBM immunotherapy.
+Ammi et al.~\citep{ammi2015} and Liu et al.~\citep{liu2022} document
+innate immune priming through poly(I:C), RIG-I agonists, and IL-12
+as a means of converting immunologically cold tumors
+to a more inflamed, T-cell-permissive state.
+Latzer et al.~\citep{latzer2024} and Hilf et al.~\citep{hilf2019}
+demonstrate that personalized neoantigen encoding elicits
+tumor-specific T-cell responses in GBM and other solid tumors.
+Idbaih et al.~\citep{idbaih2019} and Han et al.~\citep{han2025}
+describe BBB-penetrating delivery strategies that address the physical
+barrier limiting systemic immunotherapy efficacy.
+Lim et al.~\citep{lim2018} identify checkpoint blockade timing
+as a mechanism to capitalize on vaccine-induced PD-L1 upregulation
+and sustain effector T-cell function.
 
-However, several critical uncertainties remain. The optimal balance between universal adjuvants and personalized antigens is unknown—too much innate stimulation risks cytokine toxicity, while insufficient priming may fail to overcome tolerance. The synergy between peptide-modified LNPs and FUS has not been demonstrated; it is unclear whether combined approaches would be additive, synergistic, or antagonistic. Manufacturing complexity increases substantially with multi-component formulations, potentially extending production timelines beyond the 2--4 week window that current studies suggest.
+Published literature also identifies critical uncertainties
+this synthesis cannot resolve.
+The optimal balance between universal adjuvants and personalized antigens
+in the GBM context is not established in published data.
+The interaction between peptide-modified LNPs and FUS has not been
+characterized; combined approaches could prove additive, synergistic,
+or antagonistic.
+Manufacturing complexity increases substantially with multi-component
+formulations, extending timelines beyond those reported for simpler
+personalized vaccine platforms in published programs.
 
-\subsection{Comparison to Current Clinical Approaches}
-Standard-of-care GBM treatment achieves median overall survival of approximately 15 months through maximal safe resection, concurrent temozolomide/radiation, and adjuvant chemotherapy~\citep{lim2024}. Recent clinical advances include:
+\subsection{Positioning Within Current Clinical Literature}
 
-\textbf{DCVax-L (autologous tumor lysate-loaded dendritic cells):} A Phase III trial reported median OS of 23.1 months in newly diagnosed GBM, though the externally controlled design limits definitive interpretation~\citep{liau2023}. Manufacturing requires 2--3 weeks and involves ex-vivo dendritic cell culture, which is technically demanding.
+Standard-of-care GBM treatment achieves median overall survival
+of approximately 15~months through maximal safe resection,
+concurrent temozolomide and radiation, and adjuvant
+chemotherapy~\citep{lim2018}.
+Three developments in the recent clinical literature are relevant
+to this synthesis.
 
-\textbf{Personalized peptide vaccines:} Real-world observation studies of 331 GBM patients treated with personalized multi-peptide vaccines showed median OS of 17.5 months~\citep{hilf2024}. Approximately 40\% of patients achieved durable responses lasting $>$12 months, suggesting subset identification could improve outcomes.
+DCVax-L (autologous tumor lysate-loaded dendritic cells) reported
+median OS of 23.1~months in a Phase~III study of newly diagnosed GBM,
+though the externally-controlled design limits interpretation~\citep{liau2023}.
+Manufacturing requires 2--3~weeks and involves ex-vivo dendritic cell culture.
 
-\textbf{RNA-aggregates approach:} Recent preclinical work demonstrated that RNA nanoparticles designed to aggregate and activate innate sensors achieved tumor regression in aggressive glioma models~\citep{sayour2024}. This validates the innate priming concept but requires clinical translation.
+A real-world series of personalized neoantigen peptide vaccines in
+173~GBM patients reported a median overall survival of 31.9~months,
+with vaccine-induced immune responses detected in approximately 90\%
+of monitored patients~\citep{latzer2024}.
 
-The proposed hybrid approach differs by combining these elements—autologous antigen selection (like DCVax-L), personalized neoepitopes (like peptide vaccines), and innate danger signaling (like RNA aggregates)—while adding BBB penetration strategies not present in prior trials. However, whether this additional complexity translates to clinical benefit or simply introduces more failure points remains to be determined experimentally.
+Published preclinical work on RNA nanoparticles designed to activate innate
+immune sensors demonstrated tumor regression in aggressive glioma
+models~\citep{mendezgomez2024}, providing experimental validation
+for the innate priming concept.
+
+The conceptual hybrid approach draws on each of these published developments
+while adding BBB penetration strategies not present in prior programs.
+Whether additional complexity translates to clinical benefit
+or introduces compounding failure modes is a question
+published literature cannot answer and experimental validation
+must address.
 
 \subsection{Knowledge Gaps and Research Priorities}
 
 \subsubsection{Manufacturing and Logistics}
-Current literature reports 2--4 week manufacturing timelines for personalized mRNA vaccines~\citep{wang2025,hilf2024}, but these estimates derive from small-scale academic production. Several practical challenges would need resolution:
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item \textbf{GMP peptide-LNP conjugation:} Attaching targeting peptides to preformed LNPs while maintaining particle stability and sterility is technically complex and may require 3--5 additional days
-\item \textbf{Quality control testing:} Comprehensive release testing (sterility, endotoxin, particle size, mRNA integrity, peptide conjugation efficiency) for personalized products requires validation and may extend timelines
-\item \textbf{Scale-up challenges:} Moving from research-grade to GMP manufacturing at multi-patient scale could reveal bottlenecks in raw material supply, formulation reproducibility, or quality control capacity
-\item \textbf{Commercial viability:} Cost per vaccine dose likely exceeds \$50,000--100,000 given personalized manufacturing, specialized LNP chemistry, and rigorous quality testing—raising questions about healthcare system accessibility
-\end{itemize}
+Published programs describe manufacturing workflows for personalized
+mRNA vaccines from small-scale academic production~\citep{onkar2026,latzer2024},
+but real-world timelines vary considerably across institutional settings.
+Several challenges identified in published literature would require resolution:
+GMP peptide-LNP conjugation methods are technically complex
+and may require additional days;
+comprehensive quality control release testing for personalized products
+requires validation protocols;
+scale-up from research-grade to multi-patient GMP manufacturing
+introduces bottlenecks noted in published programs;
+and substantial per-patient manufacturing costs have been noted
+in published commentary, raising questions about healthcare
+system accessibility and equitable distribution.
 
 \subsubsection{Neoantigen Selection in Low-TMB Tumors}
-GBM's low tumor mutational burden (typically $<$10 mutations/Mb) creates fundamental constraints. After filtering for:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item MHC-I binding affinity (typically requires IC$_{50}$ $<$ 500 nM)
-\item Sufficient gene expression (TPM $>$ 5--10)
-\item Clonality across tumor regions ($>$80\% cancer cell frequency)
-\item Absence of germline variants
-\item Lack of homology to self-antigens
-\end{itemize}
 
-Many GBM patients may have only 5--10 suitable neoantigens, compared to 20--50 in melanoma or NSCLC. This raises critical questions:
+GBM's low tumor mutational burden creates fundamental constraints
+discussed throughout the published literature.
+Published analyses note that after bioinformatic filtering for
+MHC-I binding affinity, gene expression level, clonal frequency,
+absence of germline variants, and self-antigen homology,
+many GBM patients may have only a small number of suitable neoantigens,
+substantially fewer than are typically available in higher-TMB cancers
+such as melanoma or non-small cell lung cancer.
+Published authors raise the question of whether vaccines with
+relatively limited epitope counts are sufficient to drive
+meaningful clinical responses in GBM, and whether tumor-associated
+antigens should supplement neoantigen-poor patients~\citep{latzer2024}.
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Is a 5--10 epitope vaccine sufficient to drive clinical responses, or does it fall below a minimal threshold?
-\item Should tumor-associated antigens (TAAs) like EGFRvIII, IL-13R$\alpha$2, or survivin be incorporated to supplement neoantigen-poor patients?
-\item How should vaccines address intratumoral heterogeneity, where neoantigens may be present in only 60--80\% of tumor cells?
-\end{itemize}
-
-Single-cell sequencing studies could map neoantigen spatial distribution and prioritize truncal (early, clonal) mutations over subclonal variants, but this adds cost and complexity to manufacturing workflows.
+Published literature identifies a direct negative precedent for the
+TAA supplementation strategy that warrants explicit acknowledgment.
+Rindopepimut (CDX-110), a peptide vaccine targeting EGFRvIII,
+failed its Phase~III randomized trial (ACT~IV; Weller et al.,
+\textit{Lancet Oncology}, 2017) with no survival benefit in newly diagnosed
+EGFRvIII-positive GBM.
+Published analyses attribute this failure in part to EGFRvIII
+expression heterogeneity, clonal instability under treatment pressure,
+and immune escape through antigen loss.
+Any TAA-supplemented design must account for this documented failure mode;
+reliance on single-epitope TAA targeting in GBM carries established
+negative clinical precedent.
 
 \subsubsection{Checkpoint Blockade Timing}
-The proposed 1--2 week interval between vaccination and anti-PD-1 initiation derives from melanoma and lung cancer studies where vaccine-induced T-cell expansion peaks at 7--14 days~\citep{chen2024}. However, GBM may differ:
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item BBB transit time for activated T cells is poorly characterized
-\item GBM's immunosuppressive microenvironment may accelerate T-cell exhaustion, favoring earlier checkpoint blockade
-\item Conversely, premature PD-1 blockade before T-cell priming might release Tregs from suppression, worsening tumor immunosuppression
-\end{itemize}
-
-Adaptive trial designs with biomarker-driven dosing (e.g., initiating anti-PD-1 when peripheral neoantigen-specific T cells reach threshold levels) could optimize timing but require real-time immune monitoring capacity.
+Published literature discusses but does not resolve the optimal timing
+of checkpoint inhibition relative to vaccination in GBM.
+The proposed 1--2~week interval is extrapolated from other tumor types;
+GBM-specific considerations including BBB transit time for activated T~cells,
+the immunosuppressive microenvironment's potential to accelerate exhaustion,
+and the risk that premature PD-1 blockade could release regulatory T~cells
+add complexity not present in the published extrapolations~\citep{lim2018}.
 
 \subsubsection{FUS Parameter Optimization}
-While clinical FUS trials demonstrate safety~\citep{chen2024fus}, optimal parameters for therapeutic delivery remain undefined:
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item \textbf{Acoustic pressure:} Higher pressures (0.5--0.7 MPa) increase permeability but risk hemorrhage; lower pressures (0.3--0.4 MPa) are safer but may provide insufficient opening
-\item \textbf{Treatment volume:} Should FUS target entire contrast-enhancing tumor, resection cavity margins only, or infiltrative FLAIR abnormality? Each has trade-offs between coverage and edema risk
-\item \textbf{Temporal dynamics:} BBB closure begins within hours; should vaccine be administered during FUS, immediately after, or in multiple pulses?
-\item \textbf{Repeat dosing:} Can serial FUS sessions (e.g., weekly $\times$ 4) be performed safely, or does cumulative vascular disruption increase complication risk?
-\end{itemize}
+While published clinical FUS trials demonstrate safety~\citep{idbaih2019},
+optimal parameters for large-payload therapeutic delivery remain
+under investigation.
+Published literature identifies unresolved questions about acoustic pressure
+thresholds, treatment volume trade-offs between coverage and edema risk,
+temporal dynamics of BBB closure relative to therapeutic administration,
+and safety of serial FUS sessions over multiple treatment courses.
 
-Preclinical dose-response studies with imaging correlates (gadolinium extravasation, fluorescent tracer penetration) could establish evidence-based parameters before clinical implementation.
+\subsection{Alternative Approaches in Published Literature}
 
-\subsection{Alternative Approaches and Competing Technologies}
-Several alternative strategies may achieve similar goals through different mechanisms:
+Published literature describes several alternative strategies
+that may address similar barriers through different mechanisms:
+oncolytic viruses encoding immunomodulatory payloads~\citep{lim2018},
+CAR-T cells targeting GBM antigens (IL-13R$\alpha$2, EGFRvIII),
+and tumor-treating fields (TTFields), which achieved median OS of 20.9~months
+in combination with temozolomide in published randomized trials.
+Published commentary on these approaches notes trade-offs in
+manufacturing complexity, pre-existing immunity, and on-target/off-tumor
+toxicity that differ from mRNA vaccine platforms.
 
-\textbf{Oncolytic viruses with immunomodulation:} HSV-based vectors encoding IL-12 or checkpoint inhibitors directly infect tumor cells, providing localized immunostimulation~\citep{lim2024}. Advantages include established BBB crossing and tumor selectivity; disadvantages include pre-existing immunity and regulatory complexity.
+\subsection{Healthcare Access and Equity Considerations}
 
-\textbf{CAR-T cells targeting GBM antigens:} Engineered T cells against IL-13R$\alpha$2 or EGFRvIII showed transient responses in early trials. Challenges include antigen heterogeneity, trafficking to CNS, and on-target/off-tumor toxicity in normal brain expressing low levels of target antigens.
-
-\textbf{Tumor-treating fields (TTFields):} Non-invasive alternating electric fields disrupt mitosis and may enhance immune infiltration. TTFields + temozolomide improved OS to 20.9 months in CheckMate-548, though the mechanism remains incompletely understood.
-
-The hybrid mRNA vaccine approach differs by providing antigen specificity without the manufacturing complexity of CAR-T, avoiding pre-existing immunity issues of oncolytic viruses, and potentially synergizing with rather than competing against TTFields or tumor-treating approaches.
-
-\subsection{Ethical and Access Considerations}
-Personalized cancer vaccines raise significant healthcare equity concerns:
-
-\begin{itemize}[leftmargin=*,noitemsep]
-\item \textbf{Cost:} Estimated \$75,000--150,000 per patient for sequencing, bioinformatics, GMP manufacturing, and FUS procedures—likely unaffordable in resource-limited settings
-\item \textbf{Infrastructure requirements:} Need for MRI-compatible FUS systems, GMP manufacturing capacity, and bioinformatics expertise concentrates treatment at academic medical centers
-\item \textbf{Timeline pressures:} 2--4 week manufacturing may be too slow for rapidly progressive GBM, potentially excluding patients with aggressive biology
-\item \textbf{Geographic disparities:} International patients face additional barriers including regulatory approval heterogeneity and cross-border tissue/vaccine transport
-\end{itemize}
-
-Alternative strategies could include:
-\begin{itemize}[leftmargin=*,noitemsep]
-\item "Off-the-shelf" shared neoantigen vaccines targeting recurrent mutations (e.g., TERT promoter, TP53)
-\item Modular manufacturing allowing partial personalization (universal innate primers + patient-specific antigens)
-\item International manufacturing hubs to reduce costs through economies of scale
-\item Adaptive trial designs that identify biomarker-defined subsets most likely to benefit, focusing resources on responsive patients
-\end{itemize}
-
-\subsection{Regulatory Pathway Considerations}
-FDA guidance on personalized cancer vaccines emphasizes:
-
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Manufacturing process validation rather than product-specific testing (since each vaccine is unique)
-\item Potency assays demonstrating T-cell immunogenicity in standardized in-vitro systems
-\item Safety monitoring for autoimmunity through serial autoantibody panels and tissue cross-reactivity studies
-\item Post-marketing surveillance if approved, given small Phase I/II safety databases
-\end{itemize}
-
-Combination trials integrating investigational vaccines with approved checkpoint inhibitors face additional complexity—determining whether adverse events arise from vaccine, checkpoint blockade, or synergistic toxicity requires careful attribution.
-
-Breakthrough Therapy Designation could accelerate development if Phase I data demonstrate substantial improvement over existing therapies on clinically significant endpoints. However, the high bar set by temozolomide + radiation (15 month median OS) and evolving standards with tumor-treating fields and DCVax-L mean that incremental improvements may not qualify.
+Published commentary on personalized cancer vaccines raises equity
+concerns that this synthesis notes as important contextual considerations.
+Estimated cost per patient, infrastructure requirements concentrating
+treatment at academic centers, timeline pressures disadvantaging
+patients with rapidly progressive disease, and geographic disparities
+in access to FUS equipment and GMP facilities are discussed in
+published literature~\citep{latzer2024}.
+Published authors have proposed mitigation strategies including
+off-the-shelf shared-neoantigen vaccines, modular manufacturing platforms,
+and international manufacturing hubs.
 
 % ============================================================================
-% LIMITATIONS — CRITICAL SELF-ASSESSMENT
+\section{Framework Limitations and Author's Perspective}
 % ============================================================================
-\section{Framework Limitations and Author Perspective}
 
 \subsection{Methodological Limitations}
-This synthesis represents literature-based conceptual integration rather than primary research. Several important limitations constrain interpretation:
 
-\textbf{Lack of experimental validation:} The proposed mechanisms have not been tested in any integrated form. While individual components (IL-12 mRNA-LNPs, peptide-modified nanoparticles, FUS-mediated BBB opening) have preclinical or early clinical data, their combination introduces unknown interactions that could be antagonistic rather than synergistic.
+\textbf{Lack of experimental validation.}\quad
+The proposed mechanisms have not been tested in any integrated form.
+While individual components have preclinical or early clinical data,
+their combination introduces interactions that published literature
+does not characterize and that could prove antagonistic rather than
+synergistic.
 
-\textbf{Extrapolation from non-GBM models:} Much of the safety and efficacy data cited derives from melanoma, lung cancer, or hepatocellular carcinoma. GBM's unique biology—including profound immunosuppression, blood-brain barrier constraints, and low mutational burden—may render these extrapolations invalid.
+\textbf{Extrapolation from non-GBM models.}\quad
+Much of the cited safety and efficacy data derives from melanoma,
+lung cancer, or hepatocellular carcinoma.
+GBM's unique immunobiology---profound immunosuppression, BBB constraints,
+low mutational burden, and diffuse infiltration---may render these
+extrapolations invalid.
 
-\textbf{Manufacturing assumptions:} The 2--4 week timeline assumes ideal conditions (sufficient tumor tissue, successful sequencing, no manufacturing failures, immediate GMP slot availability). Real-world implementation likely faces delays, requiring longer timelines that may not align with clinical care windows.
+\textbf{Manufacturing assumptions.}\quad
+Published timeline estimates assume ideal production conditions.
+Real-world implementation is routinely longer than published best-case
+figures, as noted in published manufacturing program reports.
 
-\textbf{Publication bias:} Positive preclinical results are preferentially published, potentially inflating effect size estimates. Negative FUS trials, failed neoantigen vaccines, and IL-12 toxicities may be underrepresented in the literature.
+\textbf{Publication bias.}\quad
+Positive preclinical results are preferentially published.
+Negative FUS trials, failed neoantigen vaccine programs, and IL-12
+toxicity events may be underrepresented in the accessible literature.
 
-\textbf{Overly optimistic integration:} The framework assumes each component contributes additively or synergistically. However, practical constraints may force trade-offs—for example, high IL-12 doses needed for innate activation might preclude safe combination with checkpoint blockade due to cumulative immune-related adverse events.
+\textbf{Overly optimistic integration.}\quad
+The synthesis assumes components contribute additively.
+Practical constraints may force trade-offs not apparent in
+isolated published reports.
 
-\subsection{Author's Perspective and Training Limitations}
-The author conducted this synthesis as an independent researcher and recognizes important limitations in domain-specific expertise in immunotherapy development, neuro-oncology, GMP manufacturing, regulatory affairs, and clinical trial design.
+\subsection{Author's Training and Expertise Limitations}
 
-\begin{itemize}[leftmargin=*,noitemsep]
-\item limited direct laboratory experience in immunotherapy, mRNA vaccine development, or drug delivery
-\item limited clinical training in neuro-oncology, neurosurgery, or oncologic patient care
-\item limited expertise in GMP manufacturing, regulatory affairs, or clinical trial design
-\item incomplete visibility into practical implementation constraints such as enrollment, institutional barriers, and funding realities
+The author is a pre-medical undergraduate student.
+The following limitations are stated directly and without qualification:
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item No laboratory experience in immunotherapy, mRNA vaccine development,
+      lipid nanoparticle formulation, or drug delivery
+\item No clinical training in neuro-oncology, neurosurgery,
+      or oncologic patient care
+\item No expertise in GMP manufacturing, regulatory affairs,
+      or clinical trial design and execution
+\item No visibility into institutional, funding,
+      or practical implementation constraints
+      that would affect feasibility assessments
 \end{itemize}
 
-\textbf{What this means:} The framework identifies potential scientific synergies through systematic literature review but cannot assess practical feasibility, institutional implementation barriers, or the countless "unknown unknowns" that emerge during actual drug development. Concepts that appear logical on paper may prove unworkable in practice due to factors not evident in published literature.
+The synthesis identifies potential scientific relationships
+through systematic reading of published literature.
+It cannot assess practical feasibility, institutional barriers,
+or the ``unknown unknowns'' that emerge during actual drug development.
+Concepts that appear logically consistent in a literature synthesis
+frequently encounter unforeseen obstacles in practice.
 
-\textbf{Value proposition:} The synthesis demonstrates translational reasoning skills and cross-disciplinary pattern recognition—identifying connections between disparate therapeutic modalities that experts deeply embedded in single domains might overlook. However, realizing any clinical application would require partnership with experienced researchers who can evaluate feasibility, refine concepts, and guide experimental validation.
+Realizing any clinical application of the ideas discussed
+would require partnership with experienced clinical and translational
+researchers who could evaluate feasibility, identify critical technical flaws,
+and guide experimental validation through appropriate institutional channels.
 
 \subsection{Specific Technical Uncertainties}
-Several concrete questions would need resolution before clinical translation:
+
+Published literature does not fully address the following questions,
+which a qualified research team would need to examine:
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{LNP formulation compatibility:} Can poly(I:C) (large, negatively charged) be co-encapsulated with mRNA and IL-12 mRNA in stable LNPs, or do charge interactions cause aggregation?
+\item \textbf{LNP formulation compatibility:}
+      Whether poly(I:C) (large, negatively charged) can be co-encapsulated
+      with mRNA and IL-12 mRNA in stable LNPs without aggregation
+      from charge interactions is not established in published literature
+      for this combined formulation.
 
-\item \textbf{Peptide conjugation impact:} Does covalent attachment of targeting peptides alter LNP circulation half-life, biodistribution, or endosomal escape efficiency?
+\item \textbf{Peptide conjugation effects:}
+      Whether covalent attachment of targeting peptides alters LNP
+      circulation half-life, biodistribution, or endosomal escape
+      efficiency for intracranial delivery is not fully characterized
+      in published work.
 
-\item \textbf{FUS treatment volume:} For a typical 4--5 cm GBM, what percentage of tumor volume can be safely treated in a single FUS session without unacceptable edema risk?
+\item \textbf{FUS treatment volume constraints:}
+      For a typical GBM resection cavity, the percentage of tumor volume
+      that can be safely treated in a single FUS session
+      without unacceptable edema risk is not established
+      in published clinical literature.
 
-\item \textbf{Immune interference:} Could high-dose innate activation (poly(I:C) + IL-12) paradoxically suppress adaptive responses through negative feedback (e.g., PD-L1 upregulation on dendritic cells)?
+\item \textbf{Innate activation and adaptive response trade-off:}
+      Whether high-dose innate activation through poly(I:C) and IL-12
+      could paradoxically suppress adaptive responses
+      through negative feedback---for example, PD-L1 upregulation
+      on dendritic cells---is not addressed in published literature
+      for this formulation.
 
-\item \textbf{Manufacturing yield:} What percentage of GBM patients yield sufficient high-quality RNA from formalin-fixed paraffin-embedded (FFPE) tumor blocks for reliable sequencing and neoantigen prediction?
+\item \textbf{Sequencing success rates in GBM:}
+      What percentage of GBM patients yield sufficient high-quality RNA
+      from surgically resected specimens for reliable sequencing
+      and neoantigen prediction is not consistently reported
+      across published programs.
 
-\item \textbf{Regulatory classification:} Would the hybrid vaccine be classified as a gene therapy (requiring additional preclinical toxicology), a drug-device combination (FUS component), or a therapeutic cancer vaccine (existing guidance framework)?
+\item \textbf{Regulatory classification:}
+      Whether the hybrid vaccine would be classified as a gene therapy,
+      a drug--device combination, or a therapeutic cancer vaccine
+      under applicable FDA guidance affects the preclinical package required
+      and is a matter for regulatory affairs specialists,
+      not a literature synthesis.
 \end{enumerate}
 
-These technical details are not thoroughly addressed in existing literature and would require dedicated experimental work to resolve.
+\subsection{What This Synthesis Claims and Does Not Claim}
 
-\subsection{What This Framework Does and Does Not Claim}
-\textbf{This framework DOES:}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Synthesize recent advances in mRNA vaccines, focused ultrasound, and GBM immunotherapy
-\item Identify potential mechanistic synergies worth experimental investigation
-\item Propose a validation roadmap from computational modeling to Phase I trials
-\item Demonstrate cross-disciplinary translational reasoning and independent scholarly synthesis
-\end{itemize}
+\begin{mdframed}[style=noticebox]
+\footnotesize
+\textbf{This synthesis claims:}\quad
+It synthesizes recent published advances in mRNA vaccines, focused ultrasound,
+and GBM immunotherapy.
+It identifies conceptual mechanistic synergies reported in
+published literature and presents the analytical basis
+for expert evaluation of their experimental merit.
+It outlines a validation pathway drawn from analogous published programs.
+It demonstrates independent cross-disciplinary translational reasoning
+as a scholarly exercise.
 
-\textbf{This framework DOES NOT:}
-\begin{itemize}[leftmargin=*,noitemsep]
-\item Constitute a validated therapeutic approach ready for clinical implementation
-\item Represent primary research, experimental data, or institutional research program
-\item Provide clinical guidance for GBM treatment or replace standard-of-care therapies
-\item Claim feasibility without expert validation and institutional partnership
-\end{itemize}
+\medskip
+\textbf{This synthesis does not claim:}\quad
+It does not present a validated therapeutic approach.
+It does not constitute primary research, experimental data,
+or an institutional research program.
+It does not provide clinical guidance for GBM treatment.
+It does not establish feasibility without expert validation.
+It does not represent the views of any institution,
+clinical program, or research group.
 
-\textbf{Intended audience:} Faculty researchers in neuro-oncology, tumor immunology, biomedical engineering, and drug delivery who could evaluate scientific merit, identify critical flaws, and—if the core concept has validity—provide mentorship to refine it into a testable hypothesis.
+\medskip
+\textbf{Intended audience:}\quad
+Faculty researchers in neuro-oncology, tumor immunology,
+biomedical engineering, or drug delivery who could evaluate
+scientific merit and identify critical limitations.
+SOM admissions committees reviewing evidence of scholarly initiative
+and translational reasoning.
+Academic reviewers assessing independent undergraduate research capacity.
+\end{mdframed}
 
-% ============================================================================
-% CONCLUSION — APPROPRIATELY HUMBLE
 % ============================================================================
 \section{Conclusion}
-
-Glioblastoma remains a devastating diagnosis with minimal progress over the past two decades. Over 100 immunotherapy trials have failed, revealing that GBM's resistance stems from interconnected barriers: inadequate immune priming, blood-brain barrier exclusion, and profound local immunosuppression. Addressing these challenges may require integrated approaches rather than sequential monotherapies.
-
-This hypothesis-generating synthesis draws on recent literature on mRNA vaccine technology, focused ultrasound-mediated BBB disruption, and checkpoint inhibition to propose a hybrid strategy combining universal innate immune primers with personalized neoantigens and enhanced CNS delivery. The mechanistic rationale rests on simultaneously activating dendritic cells, priming tumor-specific T cells, enabling intratumoral access, and sustaining effector function—addressing all three resistance mechanisms in parallel.
-
-However, substantial uncertainties remain. Manufacturing complexity may extend production timelines beyond clinically feasible windows. GBM's low mutational burden constrains neoantigen availability. Optimal checkpoint blockade timing is unknown. FUS parameters require empirical optimization. Most critically, the proposed integration has not been validated experimentally, and interactions between components could prove antagonistic rather than synergistic.
-
-Translation would require systematic validation: computational modeling to refine dosing, in-vitro assays to establish proof-of-concept, patient-derived xenografts to demonstrate tumor control and safety, and carefully designed Phase I trials with robust biomarker monitoring. This progression demands multidisciplinary expertise in neuro-oncology, immunology, biomedical engineering, regulatory affairs, and clinical trial design—capabilities beyond the scope of individual trainees.
-
-\textbf{Path forward:} Further evaluation would require multidisciplinary review, preclinical validation, and institutional research support.
-
-GBM patients cannot wait for perfect solutions. Whether this particular framework contributes to progress or serves primarily as a learning exercise, advancing the field requires exploring novel combinations while maintaining rigorous standards for experimental validation and clinical implementation.
-
 % ============================================================================
-% ACKNOWLEDGMENTS — PROFESSIONAL, HUMBLE VERSION
+
+Glioblastoma carries a median overall survival under 15 months
+despite four decades of clinical investigation.
+The consistent failure of more than 100 immunotherapy trials
+reflects three interconnected barriers documented throughout the published
+literature: inadequate immune priming, BBB exclusion of therapeutics,
+and profound local immunosuppression.
+Published evidence supports the interpretation that addressing these barriers
+in parallel, rather than sequentially, represents a more mechanistically
+complete approach; no integrated construct has yet demonstrated
+this benefit in human GBM.
+
+This hypothesis-generating synthesis draws on published literature
+on mRNA vaccine technology, focused ultrasound-mediated BBB disruption,
+and checkpoint inhibition to examine a hybrid strategy combining
+universal innate immune primers with personalized neoantigens
+and enhanced CNS delivery.
+The mechanistic rationale rests on simultaneously activating dendritic cells,
+priming tumor-specific T cells, enabling intratumoral access,
+and sustaining effector function---each step addressing a documented
+resistance mechanism.
+
+Substantial uncertainties are identified throughout the published
+literature and in this synthesis.
+Manufacturing complexity constrains production timelines.
+GBM's low mutational burden limits neoantigen availability in a
+subset of patients.
+Optimal checkpoint blockade timing is not established in GBM.
+FUS parameters for large-payload delivery require empirical optimization.
+The proposed integrated combination has not been validated experimentally,
+and component interactions could prove antagonistic rather than synergistic.
+
+Translation would require systematic investigation: computational modeling,
+in-vitro proof-of-concept, patient-derived xenograft validation,
+and carefully designed Phase~I trials with robust biomarker monitoring.
+This progression demands multidisciplinary expertise in neuro-oncology,
+immunology, biomedical engineering, regulatory affairs,
+and clinical trial design---capabilities that lie well beyond
+the scope of an independent literature synthesis by a pre-medical student.
+
+Whether this framework has translational value is a determination
+for domain experts and experimental investigation.
+Progress in GBM will require continued evaluation of novel combinations
+under the rigorous preclinical standards, clinical oversight,
+and institutional accountability that characterize responsible
+translational oncology research.
+
 % ============================================================================
 \section*{Acknowledgments}
-
-The author thanks the scientific community for making research publicly accessible through open-access publications and preprint servers, enabling independent literature synthesis.
-
-This independent literature-based analysis received no institutional funding, grants, or sponsorship from the University of Washington or UW Medicine. All conclusions, interpretations, and any errors are solely the responsibility of the author.
-
-This framework is intended as a hypothesis-generating synthesis for scholarly evaluation.
-
-\vspace{0.5cm}
-
-\noindent \textbf{Author Contributions:} C.B.G. conceived the framework, conducted the literature search and synthesis, drafted the manuscript, created all figures, and takes full responsibility for content.
-
-\noindent \textbf{Data Availability:} This is a literature synthesis; all cited sources are publicly available. No primary experimental data were generated.
-
-\noindent \textbf{Funding:} None.
-
-\noindent \textbf{Conflicts of Interest:} The author declares no conflicts of interest.
-
-\noindent \textbf{Ethical Statement:} This work represents conceptual synthesis of published literature and did not involve human subjects, animal research, or institutional review.
-
-\noindent \textbf{Correspondence:} Collin B. George, BS, Seattle, WA, USA. Email: cbg24@uw.edu
-
 % ============================================================================
-% BIBLIOGRAPHY
+
+The author thanks the scientific community for open-access publication
+practices that enable independent literature synthesis.
+
+This work received no institutional funding, grants, or sponsorship.
+It is not affiliated with, endorsed by, or issued on behalf of
+the University of Washington, UW Medicine, or any pharmaceutical,
+biotechnology, healthcare, academic, or regulatory organization.
+All conclusions, interpretations, and any errors are solely
+the responsibility of the author.
+
+\bigskip
+\noindent\textbf{Author Contributions:}\quad
+C.B.G.\ conducted the literature review and synthesis,
+drafted the manuscript, created the figures,
+and is solely responsible for the final content.
+
+\noindent\textbf{Data Availability:}\quad
+This is a literature synthesis.
+All cited sources are publicly available.
+No primary experimental data were generated.
+
+\noindent\textbf{Funding:}\quad None.
+
+\noindent\textbf{Conflicts of Interest:}\quad
+The author declares no conflicts of interest.
+
+\noindent\textbf{Ethical Statement:}\quad
+This work represents conceptual synthesis of published literature.
+It did not involve human subjects, animal research,
+patient data, or activities requiring institutional review.
+
 % ============================================================================
 \clearpage
 \bibliographystyle{unsrtnat}
