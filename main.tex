@@ -45,7 +45,7 @@
 
 % ── Title block ───────────────────────────────────────────────────────────────
 \title{%
-  \textbf{A Hypothesis-Generating Translational Framework for Hybrid mRNA Vaccination in Glioblastoma}\\[0.4em]
+  \textbf{Predicted Neoantigen Burden Across Glioblastoma Molecular Subtypes: A TCGA Computational Analysis with Mechanistic Framework for Hybrid mRNA Vaccination}\\[0.4em]
   \normalsize\textit{Innate Immune Priming, Personalized Neoantigens, and Blood--Brain Barrier Delivery in a Computational and Literature-Based Synthesis}
 }
 
@@ -56,7 +56,7 @@
   ORCID: 0009-0007-8162-6839 \quad GitHub: \url{github.com/collingeorge}
 }
 
-\date{Version 9 \quad March 2026}
+\date{Version 10 \quad April 2026}
 
 % ══════════════════════════════════════════════════════════════════════════════
 \begin{document}
@@ -65,13 +65,13 @@
 
 % ── Nature-of-work disclosure ─────────────────────────────────────────────────
 \begin{calloutbox}
-\textbf{Nature of this work.} This document is an independent hypothesis-generating literature synthesis prepared as an academic portfolio project. It is based solely on publicly available published studies. No original experiments, clinical observations, preclinical studies, or patient-related activities were conducted.
+\textbf{Nature of this work.} This document is an independent computational and literature-based analysis. It is based on publicly available published studies and publicly available genomic data (TCGA, dbGaP accession phs000178). No original experiments, clinical observations, preclinical studies, or patient-related activities were conducted.
 
 \medskip
-\textbf{Author's standing.} The author is a pre-medical student and Clinical Laboratory Technician/Phlebotomist in the Department of Laboratory Medicine, University of Washington. This work was conducted independently, outside the scope of employment, and does not represent the views of the University of Washington or UW Medicine. The author has no licensed clinical or investigational role in neuro-oncology, translational therapeutics, immunotherapy development, or drug delivery.
+\textbf{Author's standing.} The author is a Clinical Laboratory Technician in the Department of Laboratory Medicine, University of Washington. This work was conducted independently, outside the scope of employment, and does not represent the views of the University of Washington or UW Medicine. This work was conducted independently and does not represent the views of the University of Washington or UW Medicine.
 
 \medskip
-\textbf{Scope.} This synthesis is not a clinical protocol, therapeutic proposal, validated framework, regulatory filing, or preclinical development package. No claims of efficacy, safety, or developmental readiness are made. All interpretations and any errors are solely the author's. Intended for scholarly review and academic portfolio evaluation only.
+\textbf{Scope.} This manuscript is not a clinical protocol, therapeutic proposal, validated framework, regulatory filing, or preclinical development package. No claims of efficacy, safety, or developmental readiness are made. All interpretations and any errors are solely the author's.
 \end{calloutbox}
 
 \bigskip
@@ -359,7 +359,7 @@ The Kaplan-Meier OS curves in Figure~\ref{fig:fig5} stratify by molecular subtyp
 
 \subsection{Interpretation and Limitations}
 
-All analyses are exploratory and hypothesis-generating. Findings should be interpreted as stratified population-level signal characterization rather than patient-level predictive inference. No primary statistical hypothesis was pre-registered. Kruskal-Wallis and Dunn post-hoc tests are used for stratum comparisons; effect sizes reported as rank-biserial $r$. Bootstrap CIs (1,000 iterations) reported for medians. The survival analysis is unadjusted for established prognostic covariates and should not be interpreted as establishing causal or predictive relationships.
+All analyses are exploratory. Findings should be interpreted as stratified population-level signal characterization rather than patient-level predictive inference. No primary statistical hypothesis was pre-registered. Kruskal-Wallis and Dunn post-hoc tests are used for stratum comparisons; effect sizes reported as rank-biserial $r$. Bootstrap CIs (1,000 iterations) reported for medians. The survival analysis is unadjusted for established prognostic covariates and should not be interpreted as establishing causal or predictive relationships.
 
 Five limitations apply. First, HLA supertypes rather than patient-specific alleles were used; this systematically underestimates burden for patients with non-represented HLA types and overestimates binding probability for others. Second, the IDH-wildtype hypermutated stratum contains only 37~cases---bootstrap CIs are wide (7.55--10.82~neo/Mb) and within-stratum survival inference is underpowered; independent replication is required. Third, RNA expression data were not incorporated; variants in non-expressed genes may produce predicted but non-immunogenic neoantigens. Fourth, TMZ-induced hypermutation cannot be confirmed as causally attributable to TMZ versus pre-existing MMR deficiency from this cross-sectional analysis alone. Fifth, the CGGA replication cohort was unavailable; findings are limited to TCGA.
 
@@ -424,7 +424,7 @@ Fifth, publication bias remains a structural concern. Positive preclinical and t
 
 \subsection{Author Perspective and Technical Uncertainty}
 
-The author is an independent pre-medical student and Clinical Laboratory Technician/Phlebotomist, not a clinical investigator, formulation scientist, neuro-oncologist, or regulatory specialist. That matters here because the manuscript addresses a problem domain in which practical feasibility depends on tacit knowledge that is only partially visible in the published record. The manuscript can organize evidence, identify mechanistic intersections, and generate subtype-prioritization hypotheses. It cannot adjudicate formulation feasibility, manufacturing robustness, regulatory classification, or clinical-operational viability.
+The author is a Clinical Laboratory Technician, not a clinical investigator, formulation scientist, neuro-oncologist, or regulatory specialist. That matters here because the manuscript addresses a problem domain in which practical feasibility depends on tacit knowledge that is only partially visible in the published record. The manuscript can organize evidence, identify mechanistic intersections, and generate subtype-prioritization hypotheses. It cannot adjudicate formulation feasibility, manufacturing robustness, regulatory classification, or clinical-operational viability.
 
 Several technical uncertainties remain especially important:
 
