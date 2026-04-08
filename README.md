@@ -22,7 +22,7 @@ The manuscript has two distinct components:
 
 All mechanistic claims are graded by evidentiary strength. No original experiments, preclinical studies, clinical trials, or patient-related activities were conducted. The manuscript is prepared as an independent academic portfolio project and is provided for scholarly communication only.
 
-**The author is a pre-medical student and independent researcher, not a licensed physician or other healthcare professional.**
+**The author is a clinical laboratory  and independent researcher, not a licensed physician.**
 
 ---
 
