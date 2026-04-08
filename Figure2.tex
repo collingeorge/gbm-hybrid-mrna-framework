@@ -1,0 +1,84 @@
+\documentclass[border=12pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{xcolor}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    node distance=1.5cm and 2.5cm,
+    % Node Styles
+    Vaccine/.style={circle, draw, fill=yellow!40, thick, align=center, minimum size=2.8cm, inner sep=2pt},
+    Cell/.style={ellipse, draw, thick, align=center, minimum width=2.5cm, minimum height=1.2cm},
+    Process/.style={rectangle, draw, rounded corners=4pt, fill=orange!20, thick, align=center, minimum width=3.5cm, font=\footnotesize},
+    Barrier/.style={rectangle, draw, rounded corners=4pt, fill=purple!20, thick, align=center, minimum width=3.5cm},
+    Tumor/.style={ellipse, draw, fill=red!30, thick, align=center, minimum width=2.2cm, minimum height=1.2cm},
+    Checkpoint/.style={rectangle, draw, fill=cyan!20, thick, align=center, minimum width=4cm, minimum height=1cm},
+    % Arrow Styles
+    Mechanistic/.style={-Stealth, line width=2.5pt},
+    LabelStyle/.style={font=\footnotesize\bfseries, align=center}
+]
+
+%% Title
+\node[font=\Large\bfseries] at (4.5, 2.5) {Conceptual Integrated Mechanism (Literature-Based)};
+\node[anchor=west, font=\normalsize] at (-1.5, 2.0) {Hybrid Vaccine (conceptual)};
+
+%% ══════════════════════════════════════════════════════════════════════════════
+%% TOP ROW: Vaccination to Priming
+%% ══════════════════════════════════════════════════════════════════════════════
+
+\node[Vaccine] (vac) at (0,0) {mRNA-LNP \\ \scriptsize poly(I:C) \\ \scriptsize RIG-I \\ \scriptsize IL-12 \\ \scriptsize Neoantigens};
+
+\node[Cell, fill=blue!10, right=of vac] (dc) {Dendritic \\ Cell};
+
+\node[Cell, fill=green!20, right=of dc] (tcell) {CD8$^+$ \\ T Cell};
+
+% Horizontal Flow
+\draw[Mechanistic, blue!60] (vac) -- (dc) node[midway, above, LabelStyle] {Uptake \& \\ Activation};
+\draw[Mechanistic, green!60!black] (dc) -- (tcell) node[midway, above, LabelStyle] {Antigen \\ Presentation};
+
+%% ══════════════════════════════════════════════════════════════════════════════
+%% VERTICAL BRANCHES: DC Maturation & T-cell Expansion
+%% ══════════════════════════════════════════════════════════════════════════════
+
+% DC Branch
+\node[Process, below=0.8cm of dc] (mhc) {MHC-I loading \\ Co-stim (CD80/86)};
+\node[Process, below=0.6cm of mhc] (sec) {IFN-$\alpha/\beta$ \\ IL-12 secretion \\ Chemokines};
+
+\draw[Mechanistic, orange!80] (dc) -- (mhc);
+\draw[Mechanistic, orange!80] (mhc) -- (sec);
+
+% T-cell Branch
+\node[Cell, fill=green!20, below=1.8cm of tcell] (effector) {Effector \\ Memory \\ T Cells};
+
+\draw[Mechanistic, green!60!black] (tcell) -- (effector) node[midway, right, LabelStyle] {Clonal \\ Expansion};
+
+%% ══════════════════════════════════════════════════════════════════════════════
+%% BOTTOM SECTION: Barrier & Tumor
+%% ══════════════════════════════════════════════════════════════════════════════
+
+\node[Barrier, below=1.2cm of effector] (bbb) {BBB Penetration \\ (FUS / Peptide-LNP)};
+
+\node[Tumor] (gbm) at (9.5, -8.5) {GBM \\ Tumor};
+
+\draw[Mechanistic, red!70] (effector) -- (bbb);
+\draw[Mechanistic, red!70] (bbb) -- (gbm) node[midway, right, LabelStyle] {Tumor \\ Infiltration};
+
+% Dashed Interactions
+\node[Checkpoint] (pd1) at (4.5, -8.5) {Anti-PD-1 \\ Checkpoint Blockade \\ (timing: empirical)};
+
+\draw[Mechanistic, cyan!60, dashed] (pd1) -- (gbm) node[midway, below, LabelStyle, text=black] {Release from \\ Exhaustion};
+\draw[Mechanistic, gray!60, dashed] (sec) -- (gbm) node[midway, above, LabelStyle, text=black, sloped] {Tumor Killing};
+
+%% ══════════════════════════════════════════════════════════════════════════════
+%% SUMMARY FOOTER
+%% ══════════════════════════════════════════════════════════════════════════════
+
+\draw[thick, rounded corners=6pt] (-0.5, -11.0) rectangle (14.5, -9.5);
+\node[text width=14.5cm, align=left, font=\small] at (7.0, -10.25) {
+    \textbf{Summary (conceptual, literature-derived):} mRNA-LNPs deliver innate primers + neoantigens to dendritic cells $\rightarrow$ DC activation + antigen presentation $\rightarrow$ CD8$^+$ T-cell priming $\rightarrow$ BBB crossing $\rightarrow$ tumor infiltration $\rightarrow$ checkpoint blockade sustains effector function. \\
+    \textit{Each arrow represents a mechanistic step requiring experimental validation.}
+};
+
+\end{tikzpicture}
+\end{document}

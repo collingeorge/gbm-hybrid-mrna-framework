@@ -1,0 +1,91 @@
+\documentclass[border=12pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+%% Professional Medical/Genomic Color Palette
+\definecolor{hypercol}{RGB}{192, 57, 43}
+\definecolor{stdcol}{RGB}{41, 128, 185}
+\definecolor{idhmutcol}{RGB}{39, 174, 96}
+
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=13cm,
+    height=10cm,
+    boxplot/draw direction=y,
+    xtick={1, 2, 3},
+    xticklabels={
+        {\textbf{IDH-wt}\\\textbf{Hypermutated}},
+        {\textbf{IDH-wt}\\\textbf{Standard}},
+        {\textbf{IDH-mutant}\\\textbf{Grade 4}}
+    },
+    x tick label style={
+        align=center, 
+        font=\small, 
+        text width=3.2cm,
+        yshift=-6pt % Optimized clearance
+    },
+    ylabel={Predicted Neoantigens per Megabase\\(weak binders, IC$_{50}$ $<$500 nM)},
+    ylabel style={align=center, font=\small\bfseries},
+    ymin=-0.5,
+    ymax=25.5, 
+    ytick={0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20},
+    ymajorgrids=true,
+    grid style={dotted, gray!40},
+    axis x line=bottom,
+    axis y line=left,
+    tick align=outside,
+    font=\small,
+    title style={font=\bfseries\large, align=center, yshift=8pt},
+    title={Predicted Neoantigen Burden by Molecular Stratum\\TCGA GBM/LGG Cohort ($n$=243)},
+    enlarge x limits=0.2,
+    clip=false,
+]
+
+%% ── Box plots ──
+\addplot+[boxplot prepared={median=9.45, upper quartile=11.76, lower quartile=6.13, upper whisker=19.2, lower whisker=1.8}, color=hypercol, fill=hypercol!15, thick, mark=none] coordinates {};
+\addplot+[boxplot prepared={median=1.78, upper quartile=2.37, lower quartile=1.21, upper whisker=4.10, lower whisker=0.10}, color=stdcol, fill=stdcol!15, thick, mark=none] coordinates {};
+\addplot+[boxplot prepared={median=1.08, upper quartile=1.42, lower quartile=0.82, upper whisker=2.30, lower whisker=0.05}, color=idhmutcol, fill=idhmutcol!15, thick, mark=none] coordinates {};
+
+%% ── Bootstrap CI Ticks ──
+\draw[ultra thick, hypercol] (axis cs:0.9, 7.55) -- (axis cs:1.1, 7.55);
+\draw[ultra thick, hypercol] (axis cs:0.9, 10.82) -- (axis cs:1.1, 10.82);
+\draw[ultra thick, stdcol] (axis cs:1.9, 1.58) -- (axis cs:2.1, 1.58);
+\draw[ultra thick, stdcol] (axis cs:1.9, 1.92) -- (axis cs:2.1, 1.92);
+\draw[ultra thick, idhmutcol] (axis cs:2.9, 0.92) -- (axis cs:3.1, 0.92);
+\draw[ultra thick, idhmutcol] (axis cs:2.9, 1.22) -- (axis cs:3.1, 1.22);
+
+%% ── Median Labels with Halos ──
+\node[font=\scriptsize\bfseries, hypercol, anchor=west, fill=white, fill opacity=0.8, text opacity=1, inner sep=1pt] at (axis cs:1.2, 9.45) {9.45};
+\node[font=\scriptsize\bfseries, stdcol, anchor=west, fill=white, fill opacity=0.8, text opacity=1, inner sep=1pt] at (axis cs:2.2, 1.78) {1.78};
+\node[font=\scriptsize\bfseries, idhmutcol, anchor=west, fill=white, fill opacity=0.8, text opacity=1, inner sep=1pt] at (axis cs:3.2, 1.08) {1.08};
+
+%% ── Significance brackets ──
+\draw[thick] (axis cs:1, 21.0) -- (axis cs:1, 21.5) -- (axis cs:2, 21.5) -- (axis cs:2, 21.0);
+\node at (axis cs:1.5, 22.1) {\small $p < 0.001$};
+\draw[thick] (axis cs:1, 23.5) -- (axis cs:1, 24.0) -- (axis cs:3, 24.0) -- (axis cs:3, 23.5);
+\node at (axis cs:2.0, 24.6) {\small $p < 0.001$};
+
+\end{axis}
+
+%% ── Statistics Footer ──
+\node[
+    draw, rounded corners=2pt, 
+    fill=gray!5, 
+    font=\scriptsize, 
+    text width=12.2cm, 
+    anchor=north west, 
+    yshift=-1.6cm 
+] (stats) at (current axis.south west) {
+    \textbf{Statistics:} Kruskal-Wallis $H=118.39, p=1.96\times10^{-26}$. Pairs significant after Dunn correction ($p<0.001$). Whiskers = $1.5\times$IQR; ticks = 95\% bootstrap CI.
+};
+
+%% Vertical spacer
+\path (stats.south) ++(0,-4pt);
+
+\end{tikzpicture}
+\end{document}

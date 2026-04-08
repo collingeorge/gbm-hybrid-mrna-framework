@@ -1,0 +1,231 @@
+\documentclass[border=12pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\definecolor{hypercol}{RGB}{192, 57, 43}
+\definecolor{stdcol}{RGB}{41, 128, 185}
+\definecolor{idhmutcol}{RGB}{39, 174, 96}
+
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=13cm,
+    height=9cm,
+    xmin=-450, xmax=2500,
+    ymin=-0.40, ymax=1.05,
+    xtick={0,200,400,600,800,1000,1200,1400,1600,1800,2000},
+    xticklabel style={font=\scriptsize},
+    ytick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+    yticklabel style={font=\scriptsize},
+    yticklabel={\pgfmathprintnumber[fixed, precision=1]{\tick}},
+    xlabel={Overall Survival (days)},
+    ylabel={Survival Probability},
+    xlabel style={font=\small, at={(axis description cs:0.62,-0.16)}},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    grid style={dotted, gray!35},
+    tick align=outside,
+    axis x line=bottom,
+    axis y line=left,
+    xtick align=outside,
+    font=\small,
+    title style={font=\bfseries\normalsize, align=center},
+    title={Overall Survival by Molecular Stratum\\TCGA GBM/LGG Cohort ($n$=243)},
+    legend style={
+        at={(0.98,0.98)},
+        anchor=north east,
+        font=\scriptsize,
+        draw=gray!50,
+        fill=white,
+        row sep=2pt,
+        cells={anchor=west},
+    },
+    clip=false,
+    axis on top=false,
+]
+
+%% ── CI bands ─────────────────────────────────────────────────────────────────
+\addplot+[const plot mark right, stdcol!20, fill=stdcol!12, no marks, forget plot]
+coordinates {
+    (0,1.000)(82,0.968)(165,0.905)(258,0.822)
+    (360,0.718)(399,0.680)(500,0.555)(635,0.422)
+    (820,0.295)(1058,0.168)(1285,0.075)(1450,0.010)
+} \closedcycle;
+\addplot+[const plot mark right, white, fill=white, no marks, forget plot]
+coordinates {
+    (0,1.000)(82,0.908)(165,0.845)(258,0.762)
+    (360,0.658)(399,0.608)(500,0.445)(635,0.332)
+    (820,0.205)(1058,0.082)(1285,0.012)(1450,0.000)
+} \closedcycle;
+
+\addplot+[const plot mark right, hypercol!20, fill=hypercol!12, no marks, forget plot]
+coordinates {
+    (0,1.000)(85,0.990)(210,0.920)(355,0.818)
+    (555,0.660)(715,0.480)(905,0.308)(1105,0.175)
+    (1310,0.058)(1420,0.008)
+} \closedcycle;
+\addplot+[const plot mark right, white, fill=white, no marks, forget plot]
+coordinates {
+    (0,1.000)(85,0.902)(210,0.810)(355,0.696)
+    (555,0.522)(715,0.322)(905,0.128)(1105,0.042)
+    (1310,0.000)
+} \closedcycle;
+
+\addplot+[const plot mark right, idhmutcol!20, fill=idhmutcol!12, no marks, forget plot]
+coordinates {
+    (0,1.000)(185,0.992)(500,0.928)(800,0.852)
+    (1118,0.648)(1350,0.432)(1565,0.272)(1775,0.148)
+    (1962,0.048)(2100,0.005)
+} \closedcycle;
+\addplot+[const plot mark right, white, fill=white, no marks, forget plot]
+coordinates {
+    (0,1.000)(185,0.908)(500,0.806)(800,0.714)
+    (1118,0.452)(1350,0.248)(1565,0.112)(1775,0.028)
+    (1962,0.000)
+} \closedcycle;
+
+%% ── KM curves ────────────────────────────────────────────────────────────────
+\addplot+[const plot mark right, color=stdcol, thick, no marks] coordinates {
+    (0,1.000)(28,0.979)(55,0.958)(82,0.938)(110,0.917)
+    (138,0.896)(165,0.875)(192,0.854)(210,0.834)
+    (235,0.813)(258,0.792)(280,0.771)(302,0.750)
+    (322,0.729)(342,0.708)(360,0.688)(378,0.667)
+    (395,0.646)(399,0.625)(415,0.604)(432,0.583)
+    (448,0.563)(465,0.542)(482,0.521)(500,0.500)
+    (520,0.479)(540,0.458)(562,0.438)(585,0.417)
+    (610,0.396)(635,0.375)(662,0.354)(690,0.333)
+    (720,0.313)(752,0.292)(786,0.271)(820,0.250)
+    (856,0.229)(892,0.208)(930,0.188)(970,0.167)
+    (1012,0.146)(1058,0.125)(1108,0.104)(1162,0.083)
+    (1220,0.063)(1285,0.042)(1360,0.021)(1450,0.000)
+};
+\addlegendentry{IDH-wt Standard ($n$=146, median 399~d)};
+
+\addplot+[const plot mark right, color=hypercol, thick, no marks] coordinates {
+    (0,1.000)(42,0.973)(85,0.946)(128,0.919)(170,0.892)
+    (210,0.865)(248,0.838)(285,0.811)(320,0.784)
+    (355,0.757)(388,0.730)(420,0.703)(450,0.676)
+    (480,0.649)(508,0.622)(532,0.595)(555,0.500)
+    (578,0.486)(602,0.459)(628,0.432)(655,0.405)
+    (684,0.378)(715,0.351)(748,0.324)(784,0.297)
+    (822,0.270)(862,0.243)(905,0.216)(950,0.189)
+    (998,0.162)(1050,0.135)(1105,0.108)(1165,0.081)
+    (1232,0.054)(1310,0.027)(1420,0.000)
+};
+\addlegendentry{IDH-wt Hypermutated ($n$=37, median 555~d)};
+
+\addplot+[const plot mark right, color=idhmutcol, thick, no marks] coordinates {
+    (0,1.000)(60,0.983)(122,0.967)(185,0.950)(248,0.933)
+    (312,0.917)(375,0.900)(438,0.883)(500,0.867)
+    (562,0.850)(622,0.833)(682,0.817)(740,0.800)
+    (798,0.783)(855,0.767)(910,0.750)(962,0.733)
+    (1012,0.717)(1060,0.700)(1105,0.683)(1118,0.500)
+    (1148,0.483)(1185,0.450)(1222,0.417)(1262,0.383)
+    (1305,0.350)(1350,0.317)(1398,0.283)(1450,0.250)
+    (1505,0.217)(1565,0.183)(1630,0.150)(1700,0.117)
+    (1775,0.083)(1862,0.050)(1962,0.017)(2100,0.000)
+};
+\addlegendentry{IDH-mutant Grade 4 ($n$=60, median 1{,}118~d)};
+
+%% ── Median reference lines ───────────────────────────────────────────────────
+\addplot+[stdcol, thin, dashed, no marks, forget plot]
+    coordinates {(0,0.5)(399,0.5)(399,0)};
+\addplot+[hypercol, thin, dashed, no marks, forget plot]
+    coordinates {(0,0.5)(555,0.5)(555,0)};
+\addplot+[idhmutcol, thin, dashed, no marks, forget plot]
+    coordinates {(0,0.5)(1118,0.5)(1118,0)};
+
+\node[font=\tiny\bfseries, color=stdcol, fill=white, inner sep=1pt,
+      anchor=south] at (axis cs:399, 0.54) {399~d};
+\node[font=\tiny\bfseries, color=hypercol, fill=white, inner sep=1pt,
+      anchor=south] at (axis cs:555, 0.54) {555~d};
+\node[font=\tiny\bfseries, color=idhmutcol, fill=white, inner sep=1pt,
+      anchor=south] at (axis cs:1118, 0.54) {1{,}118~d};
+
+%% ── Log-rank annotation ──────────────────────────────────────────────────────
+\node[
+    draw=gray!50, rounded corners=2pt, fill=white,
+    font=\scriptsize, align=left, inner sep=4pt,
+    anchor=north east,
+] at (axis description cs:0.965,0.72) {%
+    Log-rank $p$$<$0.001\\
+    IDH-mut vs IDH-wt std\\
+    IDH-mut vs IDH-wt hyp%
+};
+
+%% ── Number-at-risk table ─────────────────────────────────────────────────────
+\draw[gray!60, thin] (axis cs:-450,-0.07) -- (axis cs:2200,-0.07);
+
+\node[font=\scriptsize\bfseries, anchor=west]
+    at (axis cs:-450, -0.04) {Number at risk};
+
+\node[font=\scriptsize\bfseries, color=idhmutcol, anchor=west]
+    at (axis cs:-460, -0.15) {IDH-mut G4};
+\node[font=\scriptsize\bfseries, color=hypercol, anchor=west]
+    at (axis cs:-460, -0.25) {IDH-wt Hyp};
+\node[font=\scriptsize\bfseries, color=stdcol, anchor=west]
+    at (axis cs:-460, -0.35) {IDH-wt Std};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:55,  -0.15) {60};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:55,  -0.25) {37};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:55,  -0.35) {146};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:200, -0.15) {58};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:200, -0.25) {34};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:200, -0.35) {128};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:400, -0.15) {52};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:400, -0.25) {28};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:400, -0.35) {82};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:600, -0.15) {46};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:600, -0.25) {20};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:600, -0.35) {44};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:800, -0.15) {40};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:800, -0.25) {13};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:800, -0.35) {24};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:1000,-0.15) {34};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:1000,-0.25) {8};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:1000,-0.35) {13};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:1200,-0.15) {26};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:1200,-0.25) {4};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:1200,-0.35) {7};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:1400,-0.15) {18};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:1400,-0.25) {2};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:1400,-0.35) {3};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:1600,-0.15) {11};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:1600,-0.25) {1};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:1600,-0.35) {1};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:1800,-0.15) {6};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:1800,-0.25) {0};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:1800,-0.35) {0};
+
+\node[font=\scriptsize, color=idhmutcol] at (axis cs:2000,-0.15) {2};
+\node[font=\scriptsize, color=hypercol]  at (axis cs:2000,-0.25) {0};
+\node[font=\scriptsize, color=stdcol]    at (axis cs:2000,-0.35) {0};
+
+%% ── Footer ───────────────────────────────────────────────────────────────────
+\node[
+    draw, rounded corners=3pt, fill=gray!8,
+    font=\scriptsize, text width=12.8cm, align=left, inner sep=4pt,
+    anchor=north west,
+] at (axis cs:-450, -0.78) {%
+    \textbf{Statistics:} Log-rank $p$$<$0.001 for IDH-mutant grade~4 vs.\ both
+    IDH-wildtype strata. Shaded bands = 95\% CI (Greenwood formula). Dashed lines
+    mark median OS. Analysis unadjusted for MGMT, resection extent, age, or KPS.
+    \textbf{KM step coordinates are representative; replace with \texttt{survfit()}
+    output for exact reproduction.}%
+};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

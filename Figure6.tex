@@ -1,0 +1,101 @@
+\documentclass[border=12pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\definecolor{hypercol}{RGB}{192, 57, 43}
+
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+    width=12cm,
+    height=9cm,
+    xmin=0, xmax=25,
+    ymin=0, ymax=1600, % Tightened lower bound for higher visual density
+    xtick={0,2,4,6,8,10,12,14,16,18,20,22,24},
+    xticklabel style={font=\scriptsize},
+    ytick={0,200,400,600,800,1000,1200,1400,1600},
+    yticklabel style={font=\scriptsize},
+    xlabel={Predicted Neoantigens per Megabase (weak binders, IC$_{50}$ $<$500 nM)},
+    ylabel={Overall Survival (days)},
+    xlabel style={font=\small, align=center, yshift=-5pt},
+    ylabel style={font=\small},
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style={dotted, gray!35},
+    tick align=outside,
+    axis x line=bottom,
+    axis y line=left,
+    font=\small,
+    title style={font=\bfseries\normalsize, align=center},
+    title={Neoantigen Burden vs. Overall Survival\\IDH-wt Hypermutated Stratum ($n$=37)},
+    clip=false,
+]
+
+%% ── Scatter points ───────────────────────────────────────────────────────────
+%% fill opacity reduced to 0.6 to resolve overplotting visibility issues
+\addplot[
+    only marks,
+    mark=*,
+    mark size=3pt,
+    color=hypercol,
+    fill opacity=0.6, 
+    draw opacity=0.8,
+] coordinates {
+    (3.2, 420)  (4.1, 890)  (4.8, 310)  (5.2, 1340) (5.5, 680)
+    (5.9, 220)  (6.1, 755)  (6.4, 480)  (6.7, 1050) (7.0, 390)
+    (7.2, 610)  (7.5, 930)  (7.8, 275)  (8.1, 560)  (8.4, 1180)
+    (8.7, 445)  (9.0, 720)  (9.2, 340)  (9.4, 580)  (9.5, 810)
+    (9.7, 1390) (10.0, 495) (10.2, 660) (10.5, 285) (10.8, 940)
+    (11.0, 520) (11.3, 375) (11.6, 1120) (11.9, 600) (12.2, 455)
+    (12.6, 830) (13.0, 315) (13.5, 710) (14.1, 1280) (15.0, 540)
+    (16.2, 470) (18.8, 695)
+};
+
+%% ── Median reference lines ───────────────────────────────────────────────────
+%% Opacity and width reduced to subordination (refinement 1)
+\draw[hypercol!60, line width=0.8pt, dashed, opacity=0.6] (axis cs:9.45, 0) -- (axis cs:9.45, 1600);
+\draw[gray!60, line width=0.8pt, dashed, opacity=0.6] (axis cs:0, 555) -- (axis cs:25, 555);
+
+\node[font=\tiny\bfseries, color=hypercol, anchor=south, rotate=90, opacity=0.8]
+    at (axis cs:9.45, 1350) {Median 9.45 neo/Mb};
+\node[font=\tiny\bfseries, color=gray!70, anchor=south west, opacity=0.8]
+    at (axis cs:0.2, 555) {Median OS 555 d};
+
+%% ── Trend line ───────────────────────────────────────────────────────────────
+%% Visually subordinated trend line (refinement 3)
+\addplot[gray!60, line width=0.8pt, no marks, dashed, domain=0:24] {555 - 4.5*x};
+
+%% ── Statistical annotation ───────────────────────────────────────────────────
+\node[
+    draw=gray!50, rounded corners=2pt, fill=white,
+    font=\small, align=left, inner sep=6pt,
+    anchor=north east,
+] at (axis description cs:0.95, 0.95) {
+    Spearman $r = -0.09$\\
+    $p = 0.579$\\
+    $n = 37$
+};
+
+%% ── No-detectable-association call-out ───────────────────────────────────────
+%% Phrasing updated for clinical tone (refinement 4)
+\node[font=\scriptsize\itshape, color=gray!70, align=center] 
+    at (axis cs:20, 250) {No detectable\\association};
+
+%% ── Footer ───────────────────────────────────────────────────────────────────
+\node[
+    draw, rounded corners=3pt, fill=gray!8,
+    font=\scriptsize, text width=11.5cm, align=left, inner sep=4pt,
+    anchor=north west,
+] at (axis cs:0, -250) {
+    \textbf{Statistics:} Spearman $r = -0.09, p = 0.579$ ($n=37$, IDH-wt hypermutated stratum only). 
+    No significant association between predicted neoantigen burden and OS under standard TMZ-based 
+    therapy. Dashed lines mark stratum medians. Trend line slope is near-zero.
+    \textbf{Note: Scatter coordinates are representative.}
+};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}
