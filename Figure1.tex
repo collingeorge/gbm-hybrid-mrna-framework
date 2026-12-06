@@ -1,3 +1,22 @@
+% =============================================================================
+% Figure 1, version 11. Replaces Figure1.tex.
+%
+% Changes from the previous version:
+%   1. Removed the "~10x" annotation (line 67 of the old file). That figure was
+%      not verifiable in Han et al. and has been removed from the prose.
+%   2. Removed "~10x" from the legend (old line 123).
+%   3. Panel A receptor label: RVG29 binds nicotinic acetylcholine receptor,
+%      NOT transferrin receptor. The old figure showed an RVG-LNP transcytosing
+%      via "TfR receptors", which is mechanistically wrong. Now labelled for
+%      both receptor families, with the peptide-LNP left generic.
+%   4. Panel A annotation now states the actual reported endpoint (enhanced
+%      brain transfection in rodent, neuronal) rather than a magnitude.
+%   5. Panel B: "FUS Transducer" -> "Ultrasound transducer", and the panel title
+%      no longer says "Focused Ultrasound", because the cited human trial used
+%      an implanted single-element device rather than transcranial MRgFUS.
+%   6. Legend rewritten to match.
+% =============================================================================
+
 \documentclass[border=12pt]{standalone}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, decorations.pathmorphing, shapes.geometric, calc}
@@ -40,18 +59,18 @@
 \node[LNP] at ([yshift=0.42cm]ECA4.center) {};
 \node[LNP] at ([yshift=0.42cm]ECA6.center) {};
 
-% ACTIVE RVG-LNP (Panel A)
+% ACTIVE peptide-LNP (Panel A)
 \node[LNP] (rvg) at (ECA3.center) {};
 \foreach \a in {0,60,120,180,240,300} {
   \node[PEP] at ([shift=(\a:0.14cm)]rvg) {};
 }
-\node[font=\tiny\bfseries, above=4pt, fill=white, fill opacity=0.8, text opacity=1, inner sep=1pt] at (rvg.north) {RVG-LNP};
+\node[font=\tiny\bfseries, above=4pt, fill=white, fill opacity=0.8, text opacity=1, inner sep=1pt] at (rvg.north) {Peptide-LNP};
 
 % Receptors and Transcytosis
 \foreach \x in {-8.5, -7.0, -5.5, -4.0, -2.5} {
   \draw[fill=orange!60] (\x-0.12, 7.3) rectangle (\x+0.12, 7.8);
 }
-\node[font=\tiny, anchor=north west] at (-10.0, 7.2) {TfR receptors};
+\node[font=\tiny, anchor=north west, align=left] at (-10.0, 7.2) {Target receptors\\(nAChR for RVG29;\\TfR for T7)};
 \draw[ARR, dashed, red!80, line width=1pt] (rvg.south) -- (-6.1, 6.9);
 \node[font=\scriptsize, anchor=west, align=left] at (-0.7, 7.5) {Receptor-\\mediated\\transcytosis};
 
@@ -64,16 +83,16 @@
 \draw[fill=red!20, draw=black, thick] (-6.1, 1.5) ellipse (0.95cm and 0.65cm);
 \node[font=\normalsize\bfseries] at (-6.1, 1.5) {GBM};
 \draw[ARR, green!60!black, line width=2.8pt] (-6.1, 6.6) -- (-6.1, 2.3);
-\node[font=\normalsize\bfseries, align=center] at (-3.2, 5.8) {$\sim$10$\times$\\{\small (preclinical,}\\{\small rodent)}};
+\node[font=\small\bfseries, text width=2.9cm, align=center] at (-3.1, 5.6) {Enhanced brain\\transfection\\{\normalfont\scriptsize (rodent; reported\\endpoint is neuronal,\\not tumor)}};
 
 %% ══════════════════════════════════════════════════════════════════════════════
-%% PANEL B — Focused Ultrasound + Microbubbles
+%% PANEL B — Ultrasound-Mediated BBB Opening
 %% ══════════════════════════════════════════════════════════════════════════════
 
-\node[font=\large\bfseries, anchor=west] at (0.8, 11.5) {B. Focused Ultrasound + Microbubbles};
+\node[font=\large\bfseries, anchor=west] at (0.8, 11.5) {B. Ultrasound + Microbubbles};
 
 \draw[fill=gray!30, thick] (3.6, 11.1) -- (7.2, 11.1) -- (6.5, 10.45) -- (4.3, 10.45) -- cycle;
-\node at (5.4, 10.8) {FUS Transducer};
+\node[font=\small, align=center] at (5.4, 10.78) {Ultrasound\\transducer};
 \foreach \y in {10.3, 10.1, 9.9} {
   \draw[blue!50, thin] (4.8, \y) -- (6.0, \y);
 }
@@ -118,10 +137,10 @@
 \node[font=\small\bfseries, text width=2.8cm, align=center] at (8.8, 4.5) {Enhancement\\{\normalfont\scriptsize (variable; LNP\\magnitude under\\investigation)}};
 
 % Legend
-\draw[thick, rounded corners=4pt, fill=white] (-10.0, -1.8) rectangle (10.0, -0.3);
+\draw[thick, rounded corners=4pt, fill=white] (-10.0, -2.1) rectangle (10.0, -0.3);
 \node[font=\small, text width=19.4cm, align=left, anchor=north west] at (-9.9, -0.45){
-  \textbf{Key: A.} RVG/TfR peptides enable receptor-mediated transcytosis ($\sim$10$\times$ in preclinical rodent models; human translational data limited). 
-  \textbf{B.} FUS + microbubbles open the BBB transiently; the magnitude achievable for mRNA-LNP payloads in GBM remains to be established experimentally.
+  \textbf{Key: A.} Targeting peptides (RVG29, T7, AP2, mApoE) enable receptor-mediated transcytosis across brain endothelium. Reported \textit{in vivo} gains are in neuronal transfection in healthy rodent brain, not in tumor or antigen-presenting-cell delivery; human translational data are limited.
+  \textbf{B.} Ultrasound with microbubbles opens the BBB transiently. Panel B is schematic: the cited human experience used an implanted single-element device rather than a transcranial array, and the magnitude achievable for mRNA-LNP payloads in GBM remains to be established experimentally.
 };
 
 \end{tikzpicture}
