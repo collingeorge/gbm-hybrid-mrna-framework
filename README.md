@@ -1,79 +1,45 @@
-# A Hypothesis-Generating Translational Framework for Hybrid mRNA Vaccination in Glioblastoma
+# Integrating Innate Immune Priming, Personalized Neoantigen Targeting, and Blood–Brain Barrier Delivery in Glioblastoma
 
-**Innate Immune Priming, Personalized Neoantigens, and Blood–Brain Barrier Delivery in a Computational and Literature-Based Synthesis**
-
-![Status](https://img.shields.io/badge/Status-Public%20Repository-blue)
-![Project](https://img.shields.io/badge/Project-Independent%20Research-blue)
-![Framework](https://img.shields.io/badge/Framework-Computational%20%2B%20Literature%20Synthesis-purple)
-![Version](https://img.shields.io/badge/Version-9-green)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-blue.svg)](https://creativecommons.org/licenses/by/4.0/)
+*A Mechanistic Literature Synthesis and Translational Gap Analysis*
 
 ---
 
 ## Overview
 
-This repository contains an independent computational and literature-based manuscript examining the mechanistic landscape of hybrid mRNA vaccination in glioblastoma (GBM).
+This repository contains an independent, literature-based mechanistic synthesis examining the evidentiary landscape of hybrid mRNA vaccination in glioblastoma (GBM).
 
-The manuscript has two distinct components:
+The manuscript reviews published preclinical and early clinical evidence for innate immune priming, personalized neoantigen targeting, BBB-penetrating delivery strategies, and checkpoint blockade integration in GBM. It assembles a dispersed literature into a single mechanistic framework while keeping reported findings distinct from analytical inference, and identifies the specific empirical gaps separating mechanistic plausibility from investigational feasibility.
 
-1. **Computational analysis** — an original neoantigen burden characterization applied to TCGA GBM/LGG data (n=243 tumor samples), identifying IDH-wildtype hypermutated tumors as a stratum with substantially higher predicted neoantigen density than IDH-wildtype standard and IDH-mutant comparators. The pipeline is publicly available and reproducible.
+All mechanistic claims carry an explicit Evidence Support Level (A–D). No original experiments, computational analyses, preclinical studies, clinical trials, or patient-related activities were conducted.
 
-2. **Literature synthesis** — a mechanistic review of published preclinical and early clinical evidence for innate immune priming, personalized neoantigen targeting, BBB-penetrating delivery strategies, and checkpoint blockade integration in GBM.
+The author is a clinical laboratory scientist and an independent researcher, not a licensed physician.
 
-All mechanistic claims are graded by evidentiary strength. No original experiments, preclinical studies, clinical trials, or patient-related activities were conducted. The manuscript is prepared as an independent academic portfolio project and is provided for scholarly communication only.
-
-**The author is a clinical laboratory  and independent researcher, not a licensed physician.**
-
----
-
-## Manuscript Details
+## Manuscript details
 
 | Field | Detail |
 |---|---|
-| Title | A Hypothesis-Generating Translational Framework for Hybrid mRNA Vaccination in Glioblastoma |
-| Subtitle | Innate Immune Priming, Personalized Neoantigens, and Blood–Brain Barrier Delivery in a Computational and Literature-Based Synthesis |
+| Title | Integrating Innate Immune Priming, Personalized Neoantigen Targeting, and Blood–Brain Barrier Delivery in Glioblastoma |
+| Subtitle | A Mechanistic Literature Synthesis and Translational Gap Analysis |
 | Author | Collin B. George, BS |
 | ORCID | 0009-0007-8162-6839 |
-| Version | 9 (March 2026) |
-| Type | Computational analysis + literature synthesis |
+| Version | 11 (October 2026) |
+| Type | Literature synthesis |
 | Status | Manuscript draft |
 
----
+## Repository contents
 
-## Repository Contents
-
-```text
+```
 gbm-hybrid-mrna-framework/
 ├── CITATION.cff
 ├── LICENSE
 ├── README.md
-├── main.tex                          # LaTeX source
-├── references.bib                    # Verified BibTeX bibliography (12 entries)
-├── Figure1.pdf                       # BBB penetration strategies (TikZ)
-├── Figure2.pdf                       # Integrated mechanism diagram (TikZ)
-├── Figure3.pdf                       # Neoantigen burden by molecular stratum (TCGA)
-├── Figure4.pdf                       # TMB–neoantigen correlation by stratum
-├── Figure5.pdf                       # Kaplan-Meier OS by molecular stratum
-└── Figure6.pdf                       # Within-stratum neoantigen burden vs. OS
+├── main.tex          # LaTeX source
+├── references.bib    # Bibliography (20 entries)
+├── Figure1.tex/.pdf  # BBB penetration strategies (TikZ)
+└── Figure2.tex/.pdf  # Integrated mechanism diagram (TikZ)
 ```
 
----
-
-## Computational Analysis
-
-The neoantigen prediction pipeline was applied to the TCGA MC3 unified somatic mutation callset (GDC Data Portal, dbGaP accession phs000178). Samples were stratified into three molecular strata:
-
-- **IDH-wildtype hypermutated** (n=37): median predicted neoantigen burden 9.45 neo/Mb (95% CI 7.55–10.82)
-- **IDH-wildtype standard** (n=146): 1.78 neo/Mb (95% CI 1.58–1.92)
-- **IDH-mutant grade 4** (n=60): 1.08 neo/Mb (95% CI 0.92–1.22)
-
-Kruskal-Wallis H=118.39, p=1.96×10⁻²⁶; all Dunn pairwise p<0.001. No significant neoantigen–OS association was identified within the hypermutated stratum under standard TMZ-based therapy (Spearman r=−0.09, p=0.579).
-
-**Pipeline tools:** pyensembl (release 108, GRCh38), MHCflurry (Class1PresentationPredictor), six common HLA supertypes as population-level approximation. All code and processed output are in this repository.
-
-All analyses are exploratory and hypothesis-generating. Findings should be interpreted as population-level signal characterization, not patient-level predictive inference.
-
----
+This repository contains the manuscript source and its figures. It does not contain analysis code or datasets, because this version of the manuscript reports no original data. See **Version history** below.
 
 ## Scope
 
@@ -81,16 +47,14 @@ The manuscript addresses:
 
 - GBM immunotherapy failure patterns and resistance mechanisms
 - Innate immune priming via poly(I:C), RIG-I agonists, and IL-12 mRNA-LNP delivery
-- Personalized neoantigen vaccine design and GBM-specific constraints
-- BBB-penetrating delivery strategies (peptide-modified LNPs, focused ultrasound)
+- Personalized neoantigen vaccine design and GBM-specific constraints, including the distinction between peptide and nucleic-acid platforms and between MHC class I and class II targets
+- BBB-penetrating delivery strategies, and the distinction between peripheral immune priming and intracranial immune modulation
 - Checkpoint blockade integration rationale
-- Computational neoantigen burden characterization across TCGA GBM/LGG molecular subtypes
-- Translational validation roadmap based on analogous published programs
-- Framework limitations and claims boundary
+- The hypermutation paradox: why tumors with the greatest mutational burden are those in which T-cell-directed immunotherapy has performed worst, and what follows for patient selection
+- Translational validation dependencies based on analogous published programs
+- Framework limitations and an explicit claims boundary
 
----
-
-## What This Repository Is Not
+## What this repository is not
 
 This is not:
 
@@ -99,52 +63,45 @@ This is not:
 - A validated therapeutic platform or development-ready construct
 - A preclinical development or toxicology package
 - An IND submission or regulatory filing
-- An official University of Washington or UW Medicine document
-- A document reviewed, approved, or authorized for institutional implementation
+- A document reviewed, approved, or authorized by any institution
 
-Any translational application of concepts discussed here would require independent preclinical validation, formal toxicology assessment, regulatory review, appropriate institutional sponsorship, and expert scientific and clinical oversight.
+Any translational application of concepts discussed here would require independent preclinical validation, formal toxicology assessment, regulatory review, institutional sponsorship, and expert scientific and clinical oversight.
 
----
+## Interpretive caution
 
-## Interpretive Caution
+Evidence Support Levels (A–D) are assigned to all Key Interpretations and to all safety and dosing inferences. **This is a manuscript-specific classification and is not the GRADE certainty-of-evidence methodology.** No Level C or D interpretation should be read as an established finding. The integrated construct discussed in this manuscript has not been tested in human GBM, and the manuscript does not claim novelty relative to existing RNA-based glioma immunotherapy programs.
 
-Evidence grades are assigned to all Key Interpretations (Grade A–D) and all Safety and Dosing inferences. No Grade C or D interpretation should be read as an established finding. The integrated construct analyzed in this manuscript has not been tested in human GBM. The computational findings are population-level estimates using population-level HLA supertypes, not individual patient predictions.
+## Version history
 
----
+**Version 11 (October 2026)** — The computational neoantigen burden analysis presented in versions 9 and 10, together with its associated figures, tables, and claims, has been **withdrawn from the manuscript**. The analysis was conducted in 2025; its code and processed output are no longer available, and the results could not be independently verified or reproduced. Rather than publish findings that cannot be checked, the computational section has been removed. It is being reconstructed from public data and will be reported separately.
+
+This version also corrects several citation attributions, narrows a number of evidence grades, and adds engagement with the literature on hypermutation and immunotherapy resistance in glioma.
+
+Earlier versions of this manuscript were not publicly released.
 
 ## Citation
 
 **Vancouver**
 
-```
-George CB. A hypothesis-generating translational framework for hybrid mRNA vaccination in glioblastoma: innate immune priming, personalized neoantigens, and blood–brain barrier delivery in a computational and literature-based synthesis [Internet]. Version 9. 2026. Available from: https://github.com/collingeorge/gbm-hybrid-mrna-framework
-```
+> George CB. Integrating innate immune priming, personalized neoantigen targeting, and blood–brain barrier delivery in glioblastoma: a mechanistic literature synthesis and translational gap analysis [Internet]. Version 11. 2026. Available from: https://github.com/collingeorge/gbm-hybrid-mrna-framework
 
 **APA**
 
-```
-George, C. B. (2026). A hypothesis-generating translational framework for hybrid mRNA vaccination in glioblastoma: Innate immune priming, personalized neoantigens, and blood–brain barrier delivery in a computational and literature-based synthesis (Version 9) [Manuscript]. GitHub. https://github.com/collingeorge/gbm-hybrid-mrna-framework
-```
+> George, C. B. (2026). *Integrating innate immune priming, personalized neoantigen targeting, and blood–brain barrier delivery in glioblastoma: A mechanistic literature synthesis and translational gap analysis* (Version 11) [Manuscript]. GitHub. https://github.com/collingeorge/gbm-hybrid-mrna-framework
 
----
+## Data availability
 
-## Data Availability
-
-Computational pipeline code, processed neoantigen prediction output, and analysis figures (Figures 3–6) are available in this repository. Raw TCGA somatic mutation data were obtained from the GDC Data Portal (dbGaP accession phs000178). All cited literature is publicly available.
-
----
+This manuscript is a literature synthesis and reports no original data. All cited sources are publicly available through their respective publishers. The LaTeX source and figure files are in this repository.
 
 ## Author
 
-**Collin B. George, BS**
+Collin B. George, BS
 ORCID: [0009-0007-8162-6839](https://orcid.org/0009-0007-8162-6839)
 GitHub: [github.com/collingeorge](https://github.com/collingeorge)
 
-This is an independent scholarly work conducted outside the scope of any employment. It is not affiliated with, endorsed by, reviewed by, or issued on behalf of the University of Washington, UW Medicine, or any pharmaceutical, biotechnology, healthcare, academic, or regulatory organization. All interpretations, conclusions, and any errors are solely the responsibility of the author.
-
----
+This is independent scholarly work conducted outside the scope of any employment. It is not affiliated with, endorsed by, reviewed by, or issued on behalf of any academic, healthcare, pharmaceutical, biotechnology, or regulatory organization. All interpretations, conclusions, and any errors are solely the responsibility of the author.
 
 ## License
 
-Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
 © 2026 Collin B. George
