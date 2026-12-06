@@ -1,83 +1,122 @@
+% =============================================================================
+% Figure 2, version 11. Replaces Figure2.tex.
+%
+% Changes, in descending order of importance:
+%
+%  1. CONCEPTUAL ERROR. The old figure routed effector T cells through a node
+%     labelled "BBB Penetration (FUS / Peptide-LNP)". Focused ultrasound and
+%     peptide-functionalized LNPs are PAYLOAD delivery strategies; they are not
+%     how lymphocytes enter the CNS. T cells cross by chemokine-directed
+%     adhesion and diapedesis. The old routing also contradicted the
+%     peripheral-priming / intracranial-modulation distinction now drawn in
+%     Section 2. The barrier node is split accordingly.
+%
+%  2. MECHANISTIC ERROR. The old figure drew an arrow from the DC cytokine node
+%     to the tumor labelled "Tumor Killing". Cytokines condition the
+%     microenvironment; CD8+ effector T cells do the killing. Relabelled, and
+%     killing is now attributed to the effector T-cell path.
+%
+%  3. The vaccine node listed "RIG-I" as a payload. RIG-I is the receptor; the
+%     payload is a RIG-I agonist / ligand.
+%
+%  4. The anti-PD-1 arrow pointed at the tumor labelled "Release from
+%     Exhaustion". Exhaustion is a T-cell state, not a tumor property.
+%
+%  5. Added periphery / CNS compartment labels, so the figure shows where each
+%     step occurs. This is the distinction Section 2 turns on.
+% =============================================================================
+
 \documentclass[border=12pt]{standalone}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
 \usepackage{xcolor}
 
 \begin{document}
 \begin{tikzpicture}[
     font=\sffamily\small,
     node distance=1.5cm and 2.5cm,
-    % Node Styles
     Vaccine/.style={circle, draw, fill=yellow!40, thick, align=center, minimum size=2.8cm, inner sep=2pt},
     Cell/.style={ellipse, draw, thick, align=center, minimum width=2.5cm, minimum height=1.2cm},
     Process/.style={rectangle, draw, rounded corners=4pt, fill=orange!20, thick, align=center, minimum width=3.5cm, font=\footnotesize},
-    Barrier/.style={rectangle, draw, rounded corners=4pt, fill=purple!20, thick, align=center, minimum width=3.5cm},
+    Barrier/.style={rectangle, draw, rounded corners=4pt, fill=purple!20, thick, align=center, minimum width=3.9cm, font=\footnotesize},
     Tumor/.style={ellipse, draw, fill=red!30, thick, align=center, minimum width=2.2cm, minimum height=1.2cm},
-    Checkpoint/.style={rectangle, draw, fill=cyan!20, thick, align=center, minimum width=4cm, minimum height=1cm},
-    % Arrow Styles
+    Checkpoint/.style={rectangle, draw, fill=cyan!20, thick, align=center, minimum width=4cm, minimum height=1cm, font=\footnotesize},
     Mechanistic/.style={-Stealth, line width=2.5pt},
     LabelStyle/.style={font=\footnotesize\bfseries, align=center}
 ]
 
 %% Title
-\node[font=\Large\bfseries] at (4.5, 2.5) {Conceptual Integrated Mechanism (Literature-Based)};
-\node[anchor=west, font=\normalsize] at (-1.5, 2.0) {Hybrid Vaccine (conceptual)};
+\node[font=\Large\bfseries] at (4.5, 2.9) {Conceptual Integrated Mechanism (Literature-Based)};
+\node[anchor=west, font=\normalsize] at (-1.5, 2.3) {Hybrid Vaccine (conceptual)};
+
+%% Compartment labels
+\node[font=\small\itshape, anchor=west, text=blue!50!black] at (-1.5, 1.5) {Periphery / lymphoid tissue};
 
 %% ══════════════════════════════════════════════════════════════════════════════
-%% TOP ROW: Vaccination to Priming
+%% TOP ROW: Vaccination to Priming  (peripheral)
 %% ══════════════════════════════════════════════════════════════════════════════
 
-\node[Vaccine] (vac) at (0,0) {mRNA-LNP \\ \scriptsize poly(I:C) \\ \scriptsize RIG-I \\ \scriptsize IL-12 \\ \scriptsize Neoantigens};
+\node[Vaccine] (vac) at (0,0) {mRNA-LNP \\ \scriptsize poly(I:C) \\ \scriptsize RIG-I agonist \\ \scriptsize IL-12 mRNA \\ \scriptsize Neoantigen mRNA};
 
 \node[Cell, fill=blue!10, right=of vac] (dc) {Dendritic \\ Cell};
 
 \node[Cell, fill=green!20, right=of dc] (tcell) {CD8$^+$ \\ T Cell};
 
-% Horizontal Flow
 \draw[Mechanistic, blue!60] (vac) -- (dc) node[midway, above, LabelStyle] {Uptake \& \\ Activation};
 \draw[Mechanistic, green!60!black] (dc) -- (tcell) node[midway, above, LabelStyle] {Antigen \\ Presentation};
 
 %% ══════════════════════════════════════════════════════════════════════════════
-%% VERTICAL BRANCHES: DC Maturation & T-cell Expansion
+%% VERTICAL BRANCHES
 %% ══════════════════════════════════════════════════════════════════════════════
 
-% DC Branch
 \node[Process, below=0.8cm of dc] (mhc) {MHC-I loading \\ Co-stim (CD80/86)};
 \node[Process, below=0.6cm of mhc] (sec) {IFN-$\alpha/\beta$ \\ IL-12 secretion \\ Chemokines};
 
 \draw[Mechanistic, orange!80] (dc) -- (mhc);
 \draw[Mechanistic, orange!80] (mhc) -- (sec);
 
-% T-cell Branch
 \node[Cell, fill=green!20, below=1.8cm of tcell] (effector) {Effector \\ Memory \\ T Cells};
 
 \draw[Mechanistic, green!60!black] (tcell) -- (effector) node[midway, right, LabelStyle] {Clonal \\ Expansion};
 
 %% ══════════════════════════════════════════════════════════════════════════════
-%% BOTTOM SECTION: Barrier & Tumor
+%% CNS COMPARTMENT
 %% ══════════════════════════════════════════════════════════════════════════════
 
-\node[Barrier, below=1.2cm of effector] (bbb) {BBB Penetration \\ (FUS / Peptide-LNP)};
+\node[font=\small\itshape, anchor=west, text=purple!50!black] at (-0.5, -6.4) {Central nervous system};
+\draw[dashed, gray!60, thick] (-0.5, -6.8) -- (14.5, -6.8);
 
-\node[Tumor] (gbm) at (9.5, -8.5) {GBM \\ Tumor};
+% Two distinct crossing problems, previously conflated in one node
+\node[Barrier, below=1.2cm of effector] (traffic) {T-cell CNS entry \\ {\scriptsize chemokine-directed adhesion}\\{\scriptsize and diapedesis}};
 
-\draw[Mechanistic, red!70] (effector) -- (bbb);
-\draw[Mechanistic, red!70] (bbb) -- (gbm) node[midway, right, LabelStyle] {Tumor \\ Infiltration};
+\node[Barrier, fill=purple!10, left=1.4cm of traffic] (payload) {Payload CNS entry \\ {\scriptsize ultrasound-mediated opening}\\{\scriptsize or peptide-modified LNP}};
 
-% Dashed Interactions
-\node[Checkpoint] (pd1) at (4.5, -8.5) {Anti-PD-1 \\ Checkpoint Blockade \\ (timing: empirical)};
+\node[Tumor] (gbm) at (9.5, -11.0) {GBM \\ Tumor};
 
-\draw[Mechanistic, cyan!60, dashed] (pd1) -- (gbm) node[midway, below, LabelStyle, text=black] {Release from \\ Exhaustion};
-\draw[Mechanistic, gray!60, dashed] (sec) -- (gbm) node[midway, above, LabelStyle, text=black, sloped] {Tumor Killing};
+\draw[Mechanistic, red!70] (effector) -- (traffic);
+\draw[Mechanistic, red!70] (traffic) -- (gbm) node[midway, right, LabelStyle] {Infiltration \& \\ tumor killing};
+
+% Payload route: relevant to intracranial immune modulation, not to T-cell entry
+\draw[Mechanistic, purple!50, dashed] (vac.south west) .. controls (-5.5,-4) and (-5.5,-7) .. (payload.west)
+  node[pos=0.55, left, LabelStyle, text=black] {Intracranial \\ modulation \\ (optional arm)};
+\draw[Mechanistic, purple!50, dashed] (payload) -- (gbm);
+
+% Checkpoint blockade acts on T cells within the tumor microenvironment
+\node[Checkpoint] (pd1) at (4.5, -11.0) {Anti-PD-1 \\ Checkpoint Blockade \\ (timing: empirical)};
+
+\draw[Mechanistic, cyan!60, dashed] (pd1) -- (gbm) node[midway, below, LabelStyle, text=black] {Sustains T-cell \\ function in TME};
+
+% Cytokines condition the microenvironment; they do not themselves kill tumor
+\draw[Mechanistic, gray!60, dashed] (sec) -- (gbm) node[midway, above, LabelStyle, text=black, sloped] {Microenvironment \\ conditioning};
 
 %% ══════════════════════════════════════════════════════════════════════════════
 %% SUMMARY FOOTER
 %% ══════════════════════════════════════════════════════════════════════════════
 
-\draw[thick, rounded corners=6pt] (-0.5, -11.0) rectangle (14.5, -9.5);
-\node[text width=14.5cm, align=left, font=\small] at (7.0, -10.25) {
-    \textbf{Summary (conceptual, literature-derived):} mRNA-LNPs deliver innate primers + neoantigens to dendritic cells $\rightarrow$ DC activation + antigen presentation $\rightarrow$ CD8$^+$ T-cell priming $\rightarrow$ BBB crossing $\rightarrow$ tumor infiltration $\rightarrow$ checkpoint blockade sustains effector function. \\
-    \textit{Each arrow represents a mechanistic step requiring experimental validation.}
+\draw[thick, rounded corners=6pt] (-0.5, -20.4) rectangle (14.5, -13.0);
+\node[text width=14.2cm, align=left, font=\small] at (7.0, -16.7) {
+    \textbf{Summary (conceptual, literature-derived):} mRNA-LNPs deliver innate primers and neoantigen mRNA to dendritic cells in peripheral lymphoid tissue $\rightarrow$ DC activation and antigen presentation $\rightarrow$ CD8$^+$ T-cell priming and clonal expansion $\rightarrow$ chemokine-directed T-cell entry into the CNS $\rightarrow$ tumor infiltration and killing, with checkpoint blockade sustaining effector function in the tumor microenvironment. A separate, optional arm delivers innate agonists or cytokine-encoding RNA directly into the CNS; this requires payload BBB crossing, whereas peripheral priming does not. \\
+    \textit{Each arrow represents a mechanistic step requiring experimental validation. The integrated sequence has not been tested in human GBM.}
 };
 
 \end{tikzpicture}
