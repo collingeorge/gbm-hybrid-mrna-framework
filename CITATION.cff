@@ -1,29 +1,34 @@
 cff-version: 1.2.0
-title: "A Translational Framework for a Hybrid mRNA Vaccine Targeting Glioblastoma"
-message: "If you use this repository, please cite it using the information below."
-type: article
+message: "If you reference this work, please cite it as below."
+title: >-
+  Integrating Innate Immune Priming, Personalized Neoantigen Targeting,
+  and Blood-Brain Barrier Delivery in Glioblastoma: A Mechanistic
+  Literature Synthesis and Translational Gap Analysis
+abstract: >-
+  A literature-based mechanistic synthesis examining published preclinical
+  and early clinical evidence for innate immune priming, personalized
+  neoantigen targeting, blood-brain barrier penetrating delivery, and
+  checkpoint blockade integration in glioblastoma. All mechanistic claims
+  carry an explicit Evidence Support Level. No original experimental,
+  clinical, or computational data are reported.
+type: software
 authors:
   - family-names: George
     given-names: Collin B.
     orcid: "https://orcid.org/0009-0007-8162-6839"
-    affiliation: "University of Washington"
-version: "1.0.0"
-date-released: "2025-11-25"
-license: "CC-BY-4.0"
 repository-code: "https://github.com/collingeorge/gbm-hybrid-mrna-framework"
-abstract: >
-  Translational framework for hybrid mRNA vaccine targeting glioblastoma,
-  integrating innate immune priming, personalized neoantigens, and blood-brain
-  barrier penetrating delivery via focused ultrasound. Conceptual vaccine design
-  addressing GBM's unique immunological challenges. Educational pre-medical
-  translational research framework.
+url: "https://github.com/collingeorge/gbm-hybrid-mrna-framework"
+version: "11"
+date-released: "2026-10-26"
+license: CC-BY-4.0
 keywords:
   - glioblastoma
   - mRNA vaccine
-  - immunotherapy
-  - neoantigens
   - blood-brain barrier
+  - neoantigens
   - focused ultrasound
-  - personalized medicine
+  - immunotherapy
+  - interleukin-12
+  - RIG-I ligands
+  - hypermutation
   - translational oncology
-  - pre-medical research
