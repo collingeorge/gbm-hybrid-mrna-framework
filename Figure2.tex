@@ -50,7 +50,7 @@
 \node[anchor=west, font=\normalsize] at (-1.5, 2.3) {Hybrid Vaccine (conceptual)};
 
 %% Compartment labels
-\node[font=\small\itshape, anchor=west, text=blue!50!black] at (-1.5, 1.5) {Periphery / lymphoid tissue};
+\node[font=\small\itshape, anchor=east, text=blue!50!black] at (-1.7, 1.55) {Periphery / lymphoid tissue};
 
 %% ══════════════════════════════════════════════════════════════════════════════
 %% TOP ROW: Vaccination to Priming  (peripheral)
@@ -104,7 +104,7 @@
 % Checkpoint blockade acts on T cells within the tumor microenvironment
 \node[Checkpoint] (pd1) at (4.5, -11.0) {Anti-PD-1 \\ Checkpoint Blockade \\ (timing: empirical)};
 
-\draw[Mechanistic, cyan!60, dashed] (pd1) -- (gbm) node[midway, below, LabelStyle, text=black] {Sustains T-cell \\ function in TME};
+\draw[Mechanistic, cyan!60, dashed] (pd1) -- (gbm) node[midway, below=0.98cm, LabelStyle, text=black] {Sustains T-cell function in TME};
 
 % Cytokines condition the microenvironment; they do not themselves kill tumor
 \draw[Mechanistic, gray!60, dashed] (sec) -- (gbm) node[midway, above, LabelStyle, text=black, sloped] {Microenvironment \\ conditioning};
