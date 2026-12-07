@@ -35,9 +35,13 @@ gbm-hybrid-mrna-framework/
 ├── README.md
 ├── main.tex          # LaTeX source
 ├── references.bib    # Bibliography (20 entries)
-├── Figure1.tex/.pdf  # BBB penetration strategies (TikZ)
-└── Figure2.tex/.pdf  # Integrated mechanism diagram (TikZ)
+├── Figure1.tex       # BBB penetration strategies (TikZ)
+└── Figure2.tex       # Integrated mechanism diagram (TikZ)
 ```
+
+The figures are TikZ `standalone` documents. `main.tex` draws them with
+`\includestandalone`, so they are built from source at compile time and no
+figure PDFs are stored here.
 
 This repository contains the manuscript source and its figures. It does not contain analysis code or datasets, because this version of the manuscript reports no original data. See **Version history** below.
 
