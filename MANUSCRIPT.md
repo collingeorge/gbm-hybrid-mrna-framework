@@ -389,7 +389,7 @@ The author thanks the scientific community for open-access publication practices
 
 **Author Contributions:** C.B.G. conducted the literature review and synthesis, created the figures, drafted the manuscript, and is solely responsible for the final content.
 
-**Data Availability:** This manuscript is a literature synthesis and reports no original data. All cited sources are publicly available through their respective publishers. The LaTeX source and figure files for this manuscript are available at [github.com/collingeorge/gbm-hybrid-mrna-framework](github.com/collingeorge/gbm-hybrid-mrna-framework).
+**Data Availability:** This manuscript is a literature synthesis and reports no original data. All cited sources are publicly available through their respective publishers. The LaTeX source and figure files for this manuscript are available at <https://github.com/collingeorge/gbm-hybrid-mrna-framework>.
 
 **Funding:** None.
 
