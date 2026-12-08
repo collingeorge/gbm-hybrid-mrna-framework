@@ -33,15 +33,31 @@ gbm-hybrid-mrna-framework/
 ├── CITATION.cff
 ├── LICENSE
 ├── README.md
-├── main.tex          # LaTeX source
+├── main.tex          # LaTeX source (canonical)
 ├── references.bib    # Bibliography (20 entries)
 ├── Figure1.tex       # BBB penetration strategies (TikZ)
-└── Figure2.tex       # Integrated mechanism diagram (TikZ)
+├── Figure2.tex       # Integrated mechanism diagram (TikZ)
+├── MANUSCRIPT.md     # Markdown rendition of main.tex
+├── main.pdf          # Typeset manuscript, compiled from main.tex
+├── Figure1.png       # Figure1.tex, compiled and rasterised
+└── Figure2.png       # Figure2.tex, compiled and rasterised
 ```
 
-The figures are TikZ `standalone` documents. `main.tex` draws them with
-`\includestandalone`, so they are built from source at compile time and no
-figure PDFs are stored here.
+`main.tex` is canonical. Its sha256 is
+`2ae4c202b90208d9bb94ca46fab7406ba9b00d8e5967b349bddbf222073ef321`.
+
+`MANUSCRIPT.md` is a Markdown rendition of `main.tex`, provided so the
+manuscript can be read without a LaTeX toolchain. The text, the evidence labels
+and the citations are unchanged from the source; reference numbers follow the
+order BibTeX produced for `main.pdf`. Where the two differ in presentation,
+`main.tex` governs.
+
+The figures are TikZ `standalone` documents, drawn into `main.tex` with
+`\includestandalone` and built from source at compile time. `Figure1.png` and
+`Figure2.png` are those same sources compiled and rasterised at 160 dpi, for
+`MANUSCRIPT.md` and for readers who cannot compile TikZ. `main.pdf` was built
+with `pdflatex` → `bibtex` → `pdflatex` → `pdflatex`; it is a convenience
+artifact and can be regenerated from the source files here.
 
 This repository contains the manuscript source and its figures. It does not contain analysis code or datasets, because this version of the manuscript reports no original data. See **Version history** below.
 
@@ -78,6 +94,16 @@ Evidence Support Levels (A–D) are assigned to all Key Interpretations and to a
 ## Version history
 
 **Version 11 (October 2026)** — The computational neoantigen burden analysis presented in versions 9 and 10, together with its associated figures, tables, and claims, has been **withdrawn from the manuscript**. The analysis was conducted in 2025; its code and processed output are no longer available, and the results could not be independently verified or reproduced. Rather than publish findings that cannot be checked, the computational section has been removed. It is being reconstructed from public data and will be reported separately.
+
+That reconstruction is under way as a separate, pre-specified study:
+[hla-approximation-glioma](https://github.com/collingeorge/hla-approximation-glioma).
+It asks a narrower question than the withdrawn section did — whether
+substituting a fixed panel of common HLA supertypes for patient-specific
+genotypes distorts predicted neoantigen burden in low-mutation glioma — and it
+commits in advance to reporting the null. Its plan was written before any
+prediction was run, which is the specific failure that made the withdrawn
+section unverifiable. KI-6 in this manuscript states the proposition that study
+is designed to test; nothing in this manuscript depends on its result.
 
 This version also corrects several citation attributions, narrows a number of evidence grades, and adds engagement with the literature on hypermutation and immunotherapy resistance in glioma.
 
