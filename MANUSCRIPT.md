@@ -2,7 +2,7 @@
 
 *A Mechanistic Literature Synthesis and Translational Gap Analysis*
 
-**Collin B. George, BS** — Independent Researcher, Seattle, Washington, USA
+**Collin B. George, BS** — Independent Researcher, Seattle, Washington, USA  
 ORCID: [0009-0007-8162-6839](https://orcid.org/0009-0007-8162-6839)
 
 Version 11 · October 2026 · Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
